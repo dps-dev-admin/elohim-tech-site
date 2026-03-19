@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elohim Tech — IA que aprende, governa e entrega</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #09090B;
+    --bg-card: #111114;
+    --bg-card-hover: #151518;
+    --border: #1A1A1F;
+    --border-hover: #2A2A30;
+    --text: #EEEEE8;
+    --text-muted: #777;
+    --text-dim: #4A4A4A;
+    --text-faint: #3A3A3A;
+    --indigo: #6366F1;
+    --indigo-light: #818CF8;
+    --indigo-deep: #4338CA;
+    --purple: #A855F7;
+    --purple-light: #C084FC;
+    --cyan: #22D3EE;
+    --cyan-light: #67E8F9;
+    --radius: 24px;
+    --radius-sm: 14px;
+    --radius-xs: 10px;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(9,9,11,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .nav-logo .name {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+
+  .nav-logo .tech {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    color: var(--indigo);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    font-weight: 400;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-cta {
+    background: var(--indigo);
+    color: white !important;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 13px !important;
+    transition: background 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--indigo-deep); }
+
+  /* ===== SECTIONS ===== */
+  section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    padding-top: 160px;
+    padding-bottom: 120px;
+    text-align: center;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--indigo);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeIn 0.6s ease 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: slideUp 0.7s ease 0.3s forwards;
+  }
+
+  .hero h1 .gradient {
+    background: linear-gradient(135deg, var(--indigo-light), var(--purple-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero .subtitle {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 20px;
+    color: var(--text-muted);
+    max-width: 560px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeIn 0.6s ease 0.5s forwards;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    opacity: 0;
+    animation: slideUp 0.6s ease 0.6s forwards;
+  }
+
+  .btn-primary {
+    background: var(--indigo);
+    color: white;
+    padding: 14px 32px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--indigo-deep); transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    padding: 14px 32px;
+    border-radius: 10px;
+    font-weight: 500;
+    font-size: 15px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover { border-color: var(--border-hover); background: var(--bg-card); }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 16px;
+    margin-bottom: 32px;
+    font-size: 12px;
+    color: var(--text-muted);
+    opacity: 0;
+    animation: fadeIn 0.5s ease 0.1s forwards;
+  }
+
+  .hero-badge .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #22C55E;
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+
+  /* ===== SECTION HEADERS ===== */
+  .section-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .section-header .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--indigo);
+    margin-bottom: 16px;
+  }
+
+  .section-header h2 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: clamp(32px, 4vw, 48px);
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+
+  .section-header p {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-muted);
+    font-size: 17px;
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* ===== DIFFERENTIALS ===== */
+  .diff-section { padding: 100px 32px; }
+
+  .diff-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .diff-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 40px 32px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .diff-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-3px);
+  }
+
+  .diff-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--indigo), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .diff-card:hover::before { opacity: 0.5; }
+
+  .diff-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 22px;
+  }
+
+  .diff-card h3 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    margin-bottom: 10px;
+    letter-spacing: -0.3px;
+  }
+
+  .diff-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* ===== PRODUCTS ===== */
+  .products-section { padding: 100px 32px; }
+
+  .product-hero {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 64px 48px;
+    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-hero:hover { border-color: var(--border-hover); }
+
+  .product-hero .glow {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.04;
+    pointer-events: none;
+  }
+
+  .product-info .product-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .product-info h3 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 36px;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+  }
+
+  .product-info .tagline {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    line-height: 1.7;
+    font-style: italic;
+  }
+
+  .feature-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .feature-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .feature-list li .check {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+
+  .product-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px;
+  }
+
+  .models-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .model-card {
+    border-radius: var(--radius);
+    padding: 48px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .model-card:hover { transform: translateY(-3px); }
+
+  .model-card h3 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    letter-spacing: 2px;
+    margin-top: 20px;
+    margin-bottom: 4px;
+  }
+
+  .model-card .type {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .model-card .desc {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--text-muted);
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  /* ===== PRICING ===== */
+  .pricing-section { padding: 100px 32px; }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  .price-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 40px 32px;
+    transition: all 0.3s ease;
+  }
+
+  .price-card:hover { border-color: var(--border-hover); transform: translateY(-3px); }
+
+  .price-card.featured {
+    border-color: rgba(99,102,241,0.3);
+    background: radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.06), transparent 70%), var(--bg-card);
+    position: relative;
+  }
+
+  .price-card.featured::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--indigo), transparent);
+  }
+
+  .popular-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--indigo);
+    background: rgba(99,102,241,0.1);
+    padding: 4px 12px;
+    border-radius: 100px;
+    display: inline-block;
+    margin-bottom: 16px;
+  }
+
+  .price-card .plan-name {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+
+  .price-card .plan-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+
+  .price-card .price {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 42px;
+    letter-spacing: -2px;
+    margin-bottom: 4px;
+  }
+
+  .price-card .price-note {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 28px;
+  }
+
+  .price-card .plan-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .price-card .plan-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .price-card .plan-features li .ck {
+    color: var(--indigo);
+    font-size: 14px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .price-card .plan-btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .plan-btn-primary {
+    background: var(--indigo);
+    color: white;
+    border: none;
+  }
+
+  .plan-btn-primary:hover { background: var(--indigo-deep); }
+
+  .plan-btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .plan-btn-outline:hover { border-color: var(--border-hover); background: var(--bg-card-hover); }
+
+  .pricing-note {
+    text-align: center;
+    margin-top: 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text-dim);
+    font-style: italic;
+  }
+
+  /* ===== ABOUT ===== */
+  .about-section { padding: 100px 32px; }
+
+  .about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .about-text h3 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+  }
+
+  .about-text p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+
+  .about-text .meaning {
+    font-family: 'DM Sans', sans-serif;
+    font-style: italic;
+    padding: 20px 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-top: 24px;
+  }
+
+  .about-text .meaning .word {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--indigo-light);
+    margin-bottom: 4px;
+    font-style: normal;
+  }
+
+  .about-text .meaning .def {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .about-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .ecosystem-map {
+    width: 100%;
+  }
+
+  .eco-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 10px;
+    transition: border-color 0.3s ease;
+  }
+
+  .eco-row:hover { border-color: var(--border-hover); }
+
+  .eco-row .nm {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+  }
+
+  .eco-row .rl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.3;
+    margin-left: auto;
+  }
+
+  /* ===== CTA FINAL ===== */
+  .cta-section {
+    padding: 100px 32px;
+  }
+
+  .cta-box {
+    background: radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.08), transparent 60%), var(--bg-card);
+    border: 1px solid rgba(99,102,241,0.2);
+    border-radius: var(--radius);
+    padding: 80px 48px;
+    text-align: center;
+  }
+
+  .cta-box h2 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: clamp(28px, 4vw, 40px);
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+
+  .cta-box p {
+    font-size: 16px;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 48px 32px;
+    margin-top: 40px;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-left .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .footer-left .footer-logo .name {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  .footer-left .copyright {
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 32px;
+  }
+
+  .footer-links a {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--text); }
+
+  /* ===== DIVIDER ===== */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .section-divider .line { flex: 1; height: 1px; background: var(--border); }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes orbit1{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+  @keyframes orbit2{from{transform:rotate(120deg)}to{transform:rotate(480deg)}}
+  @keyframes orbit3{from{transform:rotate(240deg)}to{transform:rotate(600deg)}}
+  .orb1{animation:orbit1 25s linear infinite;transform-origin:65px 65px}
+  .orb2{animation:orbit2 35s linear infinite;transform-origin:65px 65px}
+  .orb3{animation:orbit3 18s linear infinite;transform-origin:65px 65px}
+
+  @keyframes breathe{0%,100%{opacity:.7}50%{opacity:1}}
+  .breathe{animation:breathe 3.5s ease-in-out infinite}
+
+  @keyframes pulse-center{
+    0%,100%{filter:drop-shadow(0 0 4px rgba(192,132,252,.3))}
+    50%{filter:drop-shadow(0 0 10px rgba(192,132,252,.6))}
+  }
+  .pulse-c{animation:pulse-center 3s ease-in-out infinite}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .diff-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .models-grid { grid-template-columns: 1fr; }
+    .product-hero { grid-template-columns: 1fr; padding: 40px 24px; }
+    .about-content { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .footer-inner { flex-direction: column; gap: 24px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <svg width="28" height="28" viewBox="0 0 72 72" fill="none">
+        <rect x="18" y="12" width="5.5" height="48" rx="1.5" fill="#EEEEE8"/>
+        <rect x="18" y="12" width="32" height="5.5" rx="1.5" fill="#EEEEE8"/>
+        <rect x="18" y="33" width="26" height="5.5" rx="1.5" fill="#EEEEE8"/>
+        <rect x="18" y="54.5" width="32" height="5.5" rx="1.5" fill="#EEEEE8"/>
+        <rect x="34" y="17.5" width="3" height="21" rx="1" fill="#EEEEE8" opacity="0.18"/>
+      </svg>
+      <div>
+        <div class="name">elohim</div>
+        <div class="tech">tech</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#como-funciona">Como funciona</a></li>
+      <li><a href="#produtos">Produtos</a></li>
+      <li><a href="#diferenciais">Diferenciais</a></li>
+      <li><a href="#precos">Precos</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#contato" class="nav-cta">Teste 14 dias gratis</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-badge">
+    <span class="dot"></span>
+    <span>14 dias gratis — sem cartao</span>
+  </div>
+
+  <h1>
+    Sua IA nunca mais vai<br>
+    <span class="gradient">repetir o mesmo erro.</span>
+  </h1>
+
+  <p class="subtitle">
+    Governanca inteligente para desenvolvimento com IA.
+    Cada acao rastreada. Cada erro aprendido. Cada entrega com evidencia real.
+  </p>
+
+  <div class="hero-buttons">
+    <a href="#" class="btn-primary">Comece gratis</a>
+    <a href="#produtos" class="btn-secondary">Ver produtos</a>
+  </div>
+</section>
+
+<!-- ===== POWERED BY — MULTI-MODEL BAR ===== -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 0 32px 80px; text-align: center;">
+  <p style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 5px; text-transform: uppercase; color: #3A3A3A; margin-bottom: 32px;">Orquestramos o melhor de cada IA</p>
+  <div style="display: flex; align-items: center; justify-content: center; gap: 48px; flex-wrap: wrap;">
+    <!-- Anthropic -->
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+      <div style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 18px; color: #EEEEE8;">Anthropic</div>
+      <div style="display: flex; gap: 8px;">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; background: rgba(99,102,241,0.1); color: #818CF8; padding: 4px 10px; border-radius: 6px;">Opus 4.6</span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; background: rgba(99,102,241,0.1); color: #818CF8; padding: 4px 10px; border-radius: 6px;">Sonnet 4.6</span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; background: rgba(99,102,241,0.1); color: #818CF8; padding: 4px 10px; border-radius: 6px;">Haiku 4.5</span>
+      </div>
+    </div>
+    <!-- Divider -->
+    <div style="width: 1px; height: 40px; background: #1A1A1F;"></div>
+    <!-- Google -->
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+      <div style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 18px; color: #EEEEE8;">Google</div>
+      <div style="display: flex; gap: 8px;">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; background: rgba(34,211,238,0.1); color: #67E8F9; padding: 4px 10px; border-radius: 6px;">Gemini 2.5 Pro</span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; background: rgba(34,211,238,0.1); color: #67E8F9; padding: 4px 10px; border-radius: 6px;">Gemini 2.5 Flash</span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; background: rgba(34,211,238,0.1); color: #67E8F9; padding: 4px 10px; border-radius: 6px;">Vertex AI Embeddings</span>
+      </div>
+    </div>
+    <!-- Divider -->
+    <div style="width: 1px; height: 40px; background: #1A1A1F;"></div>
+    <!-- Groq -->
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+      <div style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 18px; color: #EEEEE8;">Groq</div>
+      <div style="display: flex; gap: 8px;">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; background: rgba(168,85,247,0.1); color: #C084FC; padding: 4px 10px; border-radius: 6px;">Qwen3 32B</span>
+      </div>
+    </div>
+    <!-- Divider -->
+    <div style="width: 1px; height: 40px; background: #1A1A1F;"></div>
+    <!-- Proprios -->
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+      <div style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 18px; color: #EEEEE8;">Elohim Tech</div>
+      <div style="display: flex; gap: 8px;">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; background: rgba(168,85,247,0.1); color: #C084FC; padding: 4px 10px; border-radius: 6px;">Memra</span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; background: rgba(34,211,238,0.1); color: #67E8F9; padding: 4px 10px; border-radius: 6px;">Rhema</span>
+      </div>
+    </div>
+  </div>
+  <p style="font-family: 'DM Sans', sans-serif; font-size: 13px; color: #4A4A4A; margin-top: 24px; font-style: italic;">Cada tarefa usa o modelo ideal automaticamente. Voce paga menos e tem mais qualidade.</p>
+</section>
+
+<!-- ===== DIFERENCIAIS ===== -->
+<section class="diff-section" id="diferenciais">
+  <div class="section-header">
+    <div class="eyebrow">Diferenciais</div>
+    <h2>O que ninguem mais oferece</h2>
+    <p>Nao somos mais um IDE com IA. Somos a camada de governanca que falta em todos eles.</p>
+  </div>
+
+  <div class="diff-grid">
+    <div class="diff-card">
+      <div class="diff-icon" style="background: rgba(99,102,241,0.1);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <h3>Event Sourcing imutavel</h3>
+      <p>Cada acao da IA e um evento imutavel. Audit trail completo. Rollback cirurgico em 3 niveis: evento, sessao ou operacao inteira.</p>
+    </div>
+
+    <div class="diff-card">
+      <div class="diff-icon" style="background: rgba(168,85,247,0.1);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A855F7" stroke-width="2" stroke-linecap="round">
+          <path d="M12 2a10 10 0 0 1 0 20 10 10 0 0 1 0-20z"/>
+          <path d="M12 6v6l4 2"/>
+        </svg>
+      </div>
+      <h3>IA que aprende com erros</h3>
+      <p>Knowledge Base com enforcement. A IA e obrigada a consultar erros anteriores antes de implementar. Nao repete. Nunca.</p>
+    </div>
+
+    <div class="diff-card">
+      <div class="diff-icon" style="background: rgba(34,211,238,0.1);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round">
+          <path d="M9 12l2 2 4-4"/>
+          <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/>
+        </svg>
+      </div>
+      <h3>Quality Gates automaticos</h3>
+      <p>Codigo ruim nao passa. Pipeline automatico de lint, tipos e testes. Score abaixo de 90 = bloqueado antes de chegar no main.</p>
+    </div>
+
+    <div class="diff-card">
+      <div class="diff-icon" style="background: rgba(99,102,241,0.1);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round">
+          <path d="M4 4h16v16H4z"/>
+          <path d="M4 12h16"/>
+          <path d="M12 4v16"/>
+        </svg>
+      </div>
+      <h3>Evidencia obrigatoria</h3>
+      <p>Nada e "pronto" sem prova. Cada entrega exige output real de testes, CI ou deploy. Sem evidencia = nao esta feito.</p>
+    </div>
+
+    <div class="diff-card">
+      <div class="diff-icon" style="background: rgba(168,85,247,0.1);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A855F7" stroke-width="2" stroke-linecap="round">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+        </svg>
+      </div>
+      <h3>Multi-modelo inteligente</h3>
+      <p>Rota automatica entre modelos. Usa o certo para cada tarefa. Ate 68% mais barato que usar sempre o modelo mais caro.</p>
+    </div>
+
+    <div class="diff-card">
+      <div class="diff-icon" style="background: rgba(34,211,238,0.1);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+        </svg>
+      </div>
+      <h3>Modelos proprios</h3>
+      <p>Memra e Rhema: mini-modelos que rodam em CPU em milissegundos. Sem depender 100% de API externa para cada operacao.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMO FUNCIONA — MCP + TERMINAL ===== -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 100px 32px;" id="como-funciona">
+  <div class="section-header">
+    <div class="eyebrow">Como funciona</div>
+    <h2>Dois caminhos, um motor</h2>
+    <p>Use via Claude Code (MCP) ou pelo nosso Terminal web. O motor e o mesmo.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr auto 1fr; gap: 32px; align-items: start;">
+    <!-- Claude Code / MCP -->
+    <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px 32px; text-align: center;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--indigo); margin-bottom: 16px;">Caminho 1</div>
+      <h3 style="font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 24px; margin-bottom: 8px;">Claude Code + MCP</h3>
+      <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 24px; line-height: 1.7;">Ja usa Claude Code? Instale nosso MCP Server e ganhe 66+ tools de governanca direto no seu terminal.</p>
+      <div style="background: #0D0D10; border: 1px solid #1A1A1F; border-radius: 12px; padding: 16px; text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 2;">
+        <div style="color: #4A4A4A;">// settings.json</div>
+        <div style="color: #22D3EE;">"mcpServers"</div><div style="color: #4A4A4A;">: {</div>
+        <div style="color: #A855F7; padding-left: 16px;">"hesed-code"</div><div style="color: #4A4A4A;">: { ... }</div>
+        <div style="color: #4A4A4A;">}</div>
+      </div>
+      <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 8px; text-align: left;">
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted);"><span style="color: var(--indigo);">&#10003;</span> Event Sourcing em cada acao</div>
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted);"><span style="color: var(--indigo);">&#10003;</span> Quality Gates no git commit</div>
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted);"><span style="color: var(--indigo);">&#10003;</span> Knowledge Base automatica</div>
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted);"><span style="color: var(--indigo);">&#10003;</span> 66+ tools MCP disponiveis</div>
+      </div>
+    </div>
+
+    <!-- Center: "OU" -->
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 120px;">
+      <div style="width: 1px; height: 60px; background: var(--border);"></div>
+      <div style="font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 14px; color: var(--text-dim); background: var(--bg); padding: 12px 0;">ou</div>
+      <div style="width: 1px; height: 60px; background: var(--border);"></div>
+    </div>
+
+    <!-- Terminal Web -->
+    <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px 32px; text-align: center;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--cyan); margin-bottom: 16px;">Caminho 2</div>
+      <h3 style="font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 24px; margin-bottom: 8px;">HesedCode Terminal</h3>
+      <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 24px; line-height: 1.7;">Prefere o browser? Nosso terminal web ja vem com tudo integrado. Zero instalacao.</p>
+      <div style="background: #0D0D10; border: 1px solid #1A1A1F; border-radius: 12px; padding: 16px; text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 2;">
+        <div style="color: #22D3EE;">hcode.elohimtech.com.br</div>
+        <div style="color: #4A4A4A;">&#9656; Login com Google/GitHub</div>
+        <div style="color: #4A4A4A;">&#9656; Selecione seu projeto</div>
+        <div style="color: #22C55E;">&#9656; Comece a usar</div>
+      </div>
+      <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 8px; text-align: left;">
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted);"><span style="color: var(--cyan);">&#10003;</span> Zero instalacao</div>
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted);"><span style="color: var(--cyan);">&#10003;</span> Streaming em tempo real (SSE)</div>
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted);"><span style="color: var(--cyan);">&#10003;</span> Firebase Auth (Google/GitHub)</div>
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted);"><span style="color: var(--cyan);">&#10003;</span> Mesmo motor, mesma governanca</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Motor central -->
+  <div style="background: radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.06), transparent 60%), var(--bg-card); border: 1px solid rgba(99,102,241,0.15); border-radius: var(--radius); padding: 40px 48px; margin-top: 20px; text-align: center;">
+    <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 5px; text-transform: uppercase; color: var(--indigo); margin-bottom: 12px;">Motor Central</div>
+    <h3 style="font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 22px; margin-bottom: 12px;">HesedCode Core — Event Sourcing + 66 Tools + PostgreSQL</h3>
+    <p style="font-size: 14px; color: var(--text-muted); max-width: 640px; margin: 0 auto; line-height: 1.7;">Banco de dados PostgreSQL com Event Store imutavel. Cada acao, cada decisao, cada erro — tudo registrado. Projecoes automaticas geram dashboards, relatorios e metricas em tempo real.</p>
+    <div style="display: flex; justify-content: center; gap: 32px; margin-top: 24px; flex-wrap: wrap;">
+      <div style="text-align: center;">
+        <div style="font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 28px; color: var(--indigo);">66+</div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--text-dim); letter-spacing: 2px;">MCP TOOLS</div>
+      </div>
+      <div style="text-align: center;">
+        <div style="font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 28px; color: var(--purple);">196+</div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--text-dim); letter-spacing: 2px;">OPS EXECUTADAS</div>
+      </div>
+      <div style="text-align: center;">
+        <div style="font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 28px; color: var(--cyan);">29</div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--text-dim); letter-spacing: 2px;">MIGRATIONS</div>
+      </div>
+      <div style="text-align: center;">
+        <div style="font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 28px; color: #22C55E;">104</div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--text-dim); letter-spacing: 2px;">TESTES</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DASHBOARD ===== -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 80px 32px;">
+  <div class="section-header">
+    <div class="eyebrow">Dashboard</div>
+    <h2>Visibilidade total</h2>
+    <p>Monitoramento em tempo real. Custos, eventos, erros, produtividade — tudo em um lugar.</p>
+  </div>
+
+  <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 48px; overflow: hidden;">
+    <!-- Mock do Dashboard -->
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px;">
+      <div style="background: #0D0D10; border: 1px solid #1A1A1F; border-radius: 12px; padding: 20px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--text-dim); letter-spacing: 2px; margin-bottom: 8px;">EVENTOS HOJE</div>
+        <div style="font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 32px; color: var(--indigo);">847</div>
+        <div style="font-size: 11px; color: #22C55E; margin-top: 4px;">+12% vs ontem</div>
+      </div>
+      <div style="background: #0D0D10; border: 1px solid #1A1A1F; border-radius: 12px; padding: 20px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--text-dim); letter-spacing: 2px; margin-bottom: 8px;">ERROS EVITADOS</div>
+        <div style="font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 32px; color: var(--purple);">23</div>
+        <div style="font-size: 11px; color: #22C55E; margin-top: 4px;">Knowledge Base ativo</div>
+      </div>
+      <div style="background: #0D0D10; border: 1px solid #1A1A1F; border-radius: 12px; padding: 20px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--text-dim); letter-spacing: 2px; margin-bottom: 8px;">CUSTO HOJE</div>
+        <div style="font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 32px; color: var(--cyan);">$4.20</div>
+        <div style="font-size: 11px; color: #22C55E; margin-top: 4px;">-68% vs single model</div>
+      </div>
+      <div style="background: #0D0D10; border: 1px solid #1A1A1F; border-radius: 12px; padding: 20px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--text-dim); letter-spacing: 2px; margin-bottom: 8px;">QG SCORE MEDIO</div>
+        <div style="font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 32px; color: #22C55E;">94.2</div>
+        <div style="font-size: 11px; color: var(--text-dim); margin-top: 4px;">Threshold: 90</div>
+      </div>
+    </div>
+
+    <!-- Paginas do dashboard -->
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+      <div style="background: #0D0D10; border: 1px solid #1A1A1F; border-radius: 10px; padding: 16px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--indigo); letter-spacing: 2px; margin-bottom: 8px;">ANALYTICS</div>
+        <div style="font-size: 12px; color: var(--text-muted);">Visao geral de uso, tokens, custos por modelo e por agente</div>
+      </div>
+      <div style="background: #0D0D10; border: 1px solid #1A1A1F; border-radius: 10px; padding: 16px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--purple); letter-spacing: 2px; margin-bottom: 8px;">EVENT LOG</div>
+        <div style="font-size: 12px; color: var(--text-muted);">Linha do tempo de cada evento do Event Store em tempo real</div>
+      </div>
+      <div style="background: #0D0D10; border: 1px solid #1A1A1F; border-radius: 10px; padding: 16px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--cyan); letter-spacing: 2px; margin-bottom: 8px;">OPERATIONS</div>
+        <div style="font-size: 12px; color: var(--text-muted);">Status de OPs, criterios de aceite, progresso por fase</div>
+      </div>
+      <div style="background: #0D0D10; border: 1px solid #1A1A1F; border-radius: 10px; padding: 16px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #F59E0B; letter-spacing: 2px; margin-bottom: 8px;">ERRORS</div>
+        <div style="font-size: 12px; color: var(--text-muted);">Erros por categoria, tendencias, resolucoes automaticas</div>
+      </div>
+      <div style="background: #0D0D10; border: 1px solid #1A1A1F; border-radius: 10px; padding: 16px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #22C55E; letter-spacing: 2px; margin-bottom: 8px;">HEALTH</div>
+        <div style="font-size: 12px; color: var(--text-muted);">Saude dos servicos, latencia, uptime, alertas</div>
+      </div>
+      <div style="background: #0D0D10; border: 1px solid #1A1A1F; border-radius: 10px; padding: 16px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #EF4444; letter-spacing: 2px; margin-bottom: 8px;">BILLING</div>
+        <div style="font-size: 12px; color: var(--text-muted);">Consumo por provider, tokens in/out, custo por tarefa</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MELHORIA CONTINUA — TEMPLATES + LEARNING ===== -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 80px 32px;">
+  <div class="section-header">
+    <div class="eyebrow">Melhoria Continua</div>
+    <h2>Quanto mais usa, melhor fica</h2>
+    <p>Templates aprendem com seu codigo. Erros viram licoes. Licoes viram prevencao automatica.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
+    <!-- Templates -->
+    <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px 28px; text-align: center;">
+      <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(99,102,241,0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15h6"/></svg>
+      </div>
+      <h3 style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 18px; margin-bottom: 10px;">Templates Inteligentes</h3>
+      <p style="font-size: 13px; color: var(--text-muted); line-height: 1.7;">Codigo aprovado vira template automaticamente. Na proxima vez, a IA usa o padrao que ja funcionou no seu projeto.</p>
+      <div style="margin-top: 16px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-dim);">endpoint · model · test · migration</div>
+    </div>
+
+    <!-- Learning Loop -->
+    <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px 28px; text-align: center;">
+      <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(168,85,247,0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A855F7" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-9-9"/><path d="M21 3v9h-9"/></svg>
+      </div>
+      <h3 style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 18px; margin-bottom: 10px;">Ciclo de Aprendizado</h3>
+      <p style="font-size: 13px; color: var(--text-muted); line-height: 1.7;">Erro acontece &rarr; registra no banco &rarr; proxima implementacao consulta &rarr; IA evita. Automatico. Sem intervencao humana.</p>
+      <div style="margin-top: 16px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-dim);">erro &rarr; licao &rarr; prevencao &rarr; 0 repeticao</div>
+    </div>
+
+    <!-- Cross-project -->
+    <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px 28px; text-align: center;">
+      <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(34,211,238,0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <h3 style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 18px; margin-bottom: 10px;">Cross-Project</h3>
+      <p style="font-size: 13px; color: var(--text-muted); line-height: 1.7;">Aprendizados de um projeto beneficiam todos os outros. Templates, erros e licoes compartilhados entre projetos.</p>
+      <div style="margin-top: 16px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-dim);">projeto A ensina &rarr; projeto B aprende</div>
+    </div>
+  </div>
+
+  <!-- Fluxo visual -->
+  <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px 48px; margin-top: 20px; text-align: center;">
+    <div style="display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 12px;">
+      <span style="background: rgba(99,102,241,0.15); color: var(--indigo-light); padding: 8px 16px; border-radius: 8px;">Voce codifica</span>
+      <span style="color: var(--text-dim);">&rarr;</span>
+      <span style="background: rgba(168,85,247,0.15); color: var(--purple-light); padding: 8px 16px; border-radius: 8px;">QG valida</span>
+      <span style="color: var(--text-dim);">&rarr;</span>
+      <span style="background: rgba(34,211,238,0.15); color: var(--cyan-light); padding: 8px 16px; border-radius: 8px;">Template extrai padrao</span>
+      <span style="color: var(--text-dim);">&rarr;</span>
+      <span style="background: rgba(34,197,94,0.15); color: #22C55E; padding: 8px 16px; border-radius: 8px;">Knowledge Base atualiza</span>
+      <span style="color: var(--text-dim);">&rarr;</span>
+      <span style="background: rgba(99,102,241,0.15); color: var(--indigo-light); padding: 8px 16px; border-radius: 8px;">Proximo dev herda</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRODUCTS ===== -->
+<section class="products-section" id="produtos">
+  <div class="section-header">
+    <div class="eyebrow">Produtos</div>
+    <h2>Tudo que voce precisa</h2>
+    <p>Do terminal a governanca, dos modelos ao monitoramento.</p>
+  </div>
+
+  <!-- HesedCode -->
+  <div class="product-hero">
+    <div class="glow" style="background: var(--indigo); top: -100px; right: -100px;"></div>
+    <div class="product-info">
+      <div class="product-tag" style="color: var(--indigo-light);">Plataforma Principal</div>
+      <h3>
+        <svg width="28" height="32" viewBox="0 0 68 76" fill="none" style="vertical-align: middle; margin-right: 8px;">
+          <rect x="4" y="4" width="8" height="68" rx="2" fill="#6366F1"/>
+          <rect x="56" y="4" width="8" height="68" rx="2" fill="#6366F1"/>
+          <rect x="4" y="28" width="60" height="7" rx="1.5" fill="#6366F1"/>
+          <circle cx="34" cy="31.5" r="2" fill="#A5B4FC" opacity="0.6"/>
+        </svg>
+        Hesed Code
+      </h3>
+      <p class="tagline">O codigo que move o mundo — IDE web + governanca + dashboard, tudo integrado.</p>
+      <ul class="feature-list">
+        <li><span class="check" style="background: rgba(99,102,241,0.15); color: var(--indigo);">&#10003;</span> Terminal web com streaming em tempo real</li>
+        <li><span class="check" style="background: rgba(99,102,241,0.15); color: var(--indigo);">&#10003;</span> Event Sourcing com rollback em 3 niveis</li>
+        <li><span class="check" style="background: rgba(99,102,241,0.15); color: var(--indigo);">&#10003;</span> Knowledge Base: erros e licoes aprendidas</li>
+        <li><span class="check" style="background: rgba(99,102,241,0.15); color: var(--indigo);">&#10003;</span> Quality Gates automaticos (score &ge; 90)</li>
+        <li><span class="check" style="background: rgba(99,102,241,0.15); color: var(--indigo);">&#10003;</span> Dashboard com analytics e custos</li>
+        <li><span class="check" style="background: rgba(99,102,241,0.15); color: var(--indigo);">&#10003;</span> Multi-tenant: varios projetos isolados</li>
+      </ul>
+    </div>
+    <div class="product-visual">
+      <!-- Mock do terminal -->
+      <div style="width: 100%; max-width: 420px; background: #0D0D10; border: 1px solid #1A1A1F; border-radius: 16px; overflow: hidden;">
+        <div style="padding: 12px 16px; border-bottom: 1px solid #1A1A1F; display: flex; align-items: center; gap: 8px;">
+          <div style="width: 10px; height: 10px; border-radius: 50%; background: #EF4444; opacity: 0.7;"></div>
+          <div style="width: 10px; height: 10px; border-radius: 50%; background: #F59E0B; opacity: 0.7;"></div>
+          <div style="width: 10px; height: 10px; border-radius: 50%; background: #22C55E; opacity: 0.7;"></div>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4A4A4A; margin-left: 8px;">hesedcode — terminal</span>
+        </div>
+        <div style="padding: 20px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 2;">
+          <div style="color: #22D3EE;">$ hesed deploy --tenant dps-erp-v3</div>
+          <div style="color: #4A4A4A;">&#9656; Quality Gate: <span style="color: #22C55E;">96/100 PASSED</span></div>
+          <div style="color: #4A4A4A;">&#9656; Knowledge Base: <span style="color: #A855F7;">3 erros evitados</span></div>
+          <div style="color: #4A4A4A;">&#9656; Event Store: <span style="color: #6366F1;">142 eventos</span></div>
+          <div style="color: #22C55E;">&#10003; Deploy concluido com sucesso</div>
+          <div style="color: #4A4A4A; opacity: 0.5;">_</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modelos IA -->
+  <div class="models-grid">
+    <div class="model-card" style="background: radial-gradient(ellipse at 50% 30%, rgba(168,85,247,0.04), transparent 65%), var(--bg-card); border: 1px solid rgba(168,85,247,0.12);">
+      <!-- Memra icon V4 Conceito C -->
+      <svg width="80" height="80" viewBox="0 0 130 130" fill="none">
+        <defs>
+          <linearGradient id="cA1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#C084FC;stop-opacity:0.9"/>
+            <stop offset="100%" style="stop-color:#7C3AED;stop-opacity:0.15"/>
+          </linearGradient>
+          <linearGradient id="cA2" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#A855F7;stop-opacity:0.75"/>
+            <stop offset="100%" style="stop-color:#7C3AED;stop-opacity:0.1"/>
+          </linearGradient>
+          <linearGradient id="cA3" x1="50%" y1="100%" x2="50%" y2="0%">
+            <stop offset="0%" style="stop-color:#C084FC;stop-opacity:0.65"/>
+            <stop offset="100%" style="stop-color:#7C3AED;stop-opacity:0.05"/>
+          </linearGradient>
+        </defs>
+        <path d="M 98,18 A 52,52 0 0,1 117,65 A 52,52 0 0,1 98,112" fill="none" stroke="url(#cA1)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 22,100 A 36,36 0 0,1 14,55 A 36,36 0 0,1 38,30" fill="none" stroke="url(#cA2)" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M 72,88 A 24,24 0 0,1 42,72 A 24,24 0 0,1 44,48" fill="none" stroke="url(#cA3)" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="98" cy="18" r="3" fill="#C084FC" opacity="0.7"/>
+        <circle cx="22" cy="100" r="2.5" fill="#A855F7" opacity="0.6"/>
+        <circle cx="72" cy="88" r="2" fill="#C084FC" opacity="0.5"/>
+        <circle cx="65" cy="65" r="11" fill="#0D0D10"/>
+        <circle cx="65" cy="65" r="11" fill="none" stroke="#A855F7" stroke-width="2.5"/>
+        <circle cx="65" cy="65" r="5.5" fill="#C084FC" class="pulse-c"/>
+      </svg>
+      <h3 style="color: var(--purple-light);">MEMRA</h3>
+      <div class="type" style="color: var(--purple);">orchestrator</div>
+      <p class="desc">Classifica intent e seleciona o modelo certo em ~11ms. Roda em CPU. A Palavra que comanda os agentes.</p>
+    </div>
+
+    <div class="model-card" style="background: radial-gradient(ellipse at 50% 30%, rgba(34,211,238,0.04), transparent 65%), var(--bg-card); border: 1px solid rgba(34,211,238,0.12);">
+      <!-- Rhema icon -->
+      <svg width="80" height="66" viewBox="0 0 130 110" fill="none">
+        <defs>
+          <linearGradient id="rg1" x1="0%" y1="50%" x2="100%" y2="50%">
+            <stop offset="0%" style="stop-color:#22D3EE"/>
+            <stop offset="100%" style="stop-color:#0891B2"/>
+          </linearGradient>
+        </defs>
+        <circle cx="24" cy="55" r="14" fill="none" stroke="#22D3EE" stroke-width="3.5"/>
+        <circle cx="24" cy="55" r="7" fill="#22D3EE" opacity="0.8" class="breathe"/>
+        <circle cx="106" cy="55" r="14" fill="none" stroke="#22D3EE" stroke-width="3.5"/>
+        <circle cx="106" cy="55" r="7" fill="#22D3EE" opacity="0.8" class="breathe" style="animation-delay:1s"/>
+        <path d="M 38,55 C 50,35 58,75 65,55 C 72,35 80,75 92,55" fill="none" stroke="url(#rg1)" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+        <circle cx="65" cy="55" r="3" fill="#67E8F9" opacity="0.5"/>
+      </svg>
+      <h3 style="color: var(--cyan-light);">RHEMA</h3>
+      <div class="type" style="color: var(--cyan);">conversation</div>
+      <p class="desc">Chat fine-tunado com tool-calling nativo em ~50ms. Roda em CPU. A Palavra viva, falada ao coracao.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section class="pricing-section" id="precos">
+  <div class="section-header">
+    <div class="eyebrow">Precos</div>
+    <h2>Simples e transparente</h2>
+    <p>Sem surpresas. Quer usar, usa. Nao quer, cancela. Sem atrito.</p>
+  </div>
+
+  <div class="pricing-grid">
+    <!-- Starter -->
+    <div class="price-card">
+      <div class="plan-name">Starter</div>
+      <div class="plan-desc">Para o dev individual que quer governanca desde o dia 1.</div>
+      <div class="price" style="color: var(--text-muted);">Em breve</div>
+      <div class="price-note">14 dias gratis para testar</div>
+      <ul class="plan-features">
+        <li><span class="ck">&#10003;</span> HesedCode Terminal</li>
+        <li><span class="ck">&#10003;</span> Ate 3 projetos</li>
+        <li><span class="ck">&#10003;</span> Event Sourcing (7 dias)</li>
+        <li><span class="ck">&#10003;</span> Knowledge Base</li>
+        <li><span class="ck">&#10003;</span> Quality Gates</li>
+        <li><span class="ck">&#10003;</span> Dashboard basico</li>
+        <li><span class="ck">&#10003;</span> 1 usuario</li>
+      </ul>
+      <a href="#" class="plan-btn plan-btn-outline">Teste gratis</a>
+    </div>
+
+    <!-- Pro -->
+    <div class="price-card featured">
+      <div class="popular-tag">Mais popular</div>
+      <div class="plan-name">Pro</div>
+      <div class="plan-desc">Para o dev power user que vive no terminal e quer o maximo.</div>
+      <div class="price" style="color: var(--text-muted);">Em breve</div>
+      <div class="price-note">14 dias gratis para testar</div>
+      <ul class="plan-features">
+        <li><span class="ck">&#10003;</span> Tudo do Starter</li>
+        <li><span class="ck">&#10003;</span> Projetos ilimitados</li>
+        <li><span class="ck">&#10003;</span> Event Sourcing (90 dias)</li>
+        <li><span class="ck">&#10003;</span> Knowledge Base cross-project</li>
+        <li><span class="ck">&#10003;</span> Quality Gates + regras custom</li>
+        <li><span class="ck">&#10003;</span> Dashboard completo</li>
+        <li><span class="ck">&#10003;</span> Modelos Memra &amp; Rhema</li>
+        <li><span class="ck">&#10003;</span> Multi-modelo (todos)</li>
+      </ul>
+      <a href="#" class="plan-btn plan-btn-primary">Teste gratis</a>
+    </div>
+
+    <!-- Business -->
+    <div class="price-card">
+      <div class="plan-name">Business</div>
+      <div class="plan-desc">Para times de ate 10 devs que precisam de governanca compartilhada.</div>
+      <div class="price" style="color: var(--text-muted);">Em breve</div>
+      <div class="price-note">14 dias gratis para testar</div>
+      <ul class="plan-features">
+        <li><span class="ck">&#10003;</span> Tudo do Pro</li>
+        <li><span class="ck">&#10003;</span> Event Sourcing ilimitado</li>
+        <li><span class="ck">&#10003;</span> Dashboard + export</li>
+        <li><span class="ck">&#10003;</span> Memra &amp; Rhema prioridade</li>
+        <li><span class="ck">&#10003;</span> Ate 10 usuarios</li>
+        <li><span class="ck">&#10003;</span> Suporte prioritario + SLA</li>
+      </ul>
+      <a href="#" class="plan-btn plan-btn-outline">Teste gratis</a>
+    </div>
+  </div>
+
+  <p class="pricing-note">Todos os planos com 14 dias gratis. Cancele a qualquer momento. Sem multa, sem burocracia.</p>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about-section" id="sobre">
+  <div class="section-header">
+    <div class="eyebrow">Sobre</div>
+    <h2>Elohim Tech</h2>
+    <p>Tecnologia com proposito. Cada nome carrega significado.</p>
+  </div>
+
+  <div class="about-content">
+    <div class="about-text">
+      <h3>Construimos ferramentas de IA que respeitam o processo</h3>
+      <p>
+        Acreditamos que IA sem governanca e IA sem responsabilidade.
+        Nossos produtos garantem que cada acao e rastreavel, cada erro e aprendido
+        e cada entrega tem evidencia real.
+      </p>
+      <p>
+        Nao vendemos promessas. Vendemos resultados medidos, auditaveis e repetíveis.
+      </p>
+
+      <div class="meaning">
+        <div class="word">Elohim (אֱלֹהִים)</div>
+        <div class="def">Deus — a forca criadora. Tecnologia que cria com proposito.</div>
+      </div>
+      <div class="meaning" style="margin-top: 10px;">
+        <div class="word" style="color: var(--indigo);">Hesed (חֶסֶד)</div>
+        <div class="def">Misericordia, amor fiel — codigo feito com cuidado e intencao.</div>
+      </div>
+      <div class="meaning" style="margin-top: 10px;">
+        <div class="word" style="color: var(--purple);">Memra (מֵימְרָא)</div>
+        <div class="def">A Palavra de Deus em acao — o comando que orquestra os agentes.</div>
+      </div>
+      <div class="meaning" style="margin-top: 10px;">
+        <div class="word" style="color: var(--cyan);">Rhema (ῥῆμα)</div>
+        <div class="def">A Palavra viva e presente — a conversa pessoal e direta.</div>
+      </div>
+    </div>
+
+    <div class="about-visual">
+      <div class="ecosystem-map">
+        <div class="eco-row" style="border-color: rgba(99,102,241,0.15);">
+          <svg width="22" height="22" viewBox="0 0 72 72" fill="none">
+            <rect x="18" y="12" width="5.5" height="48" rx="1.5" fill="#6366F1"/>
+            <rect x="18" y="12" width="32" height="5.5" rx="1.5" fill="#6366F1"/>
+            <rect x="18" y="33" width="26" height="5.5" rx="1.5" fill="#6366F1"/>
+            <rect x="18" y="54.5" width="32" height="5.5" rx="1.5" fill="#6366F1"/>
+          </svg>
+          <span class="nm" style="color: #6366F1; font-weight: 700;">Elohim Tech</span>
+          <span class="rl">Company</span>
+        </div>
+
+        <div class="eco-row" style="margin-left: 32px; border-color: rgba(99,102,241,0.1);">
+          <svg width="18" height="20" viewBox="0 0 68 76" fill="none">
+            <rect x="4" y="4" width="8" height="68" rx="2" fill="#6366F1"/>
+            <rect x="56" y="4" width="8" height="68" rx="2" fill="#6366F1"/>
+            <rect x="4" y="28" width="60" height="7" rx="1.5" fill="#6366F1"/>
+            <circle cx="34" cy="31.5" r="2" fill="#A5B4FC" opacity="0.6"/>
+          </svg>
+          <span class="nm" style="color: #818CF8;">Hesed Code</span>
+          <span class="rl">Platform</span>
+        </div>
+
+        <div class="eco-row" style="margin-left: 64px; border-color: rgba(168,85,247,0.12);">
+          <svg width="24" height="24" viewBox="0 0 130 130" fill="none">
+            <path d="M 98,18 A 52,52 0 0,1 117,65 A 52,52 0 0,1 98,112" fill="none" stroke="#A855F7" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+            <path d="M 22,100 A 36,36 0 0,1 14,55 A 36,36 0 0,1 38,30" fill="none" stroke="#A855F7" stroke-width="3.5" stroke-linecap="round" opacity="0.45"/>
+            <circle cx="65" cy="65" r="5.5" fill="#C084FC"/>
+          </svg>
+          <span class="nm" style="color: #A855F7;">Memra</span>
+          <span class="rl">Orchestrator AI</span>
+        </div>
+
+        <div class="eco-row" style="margin-left: 64px; border-color: rgba(34,211,238,0.12);">
+          <svg width="24" height="20" viewBox="0 0 130 110" fill="none">
+            <circle cx="24" cy="55" r="13" fill="none" stroke="#22D3EE" stroke-width="3.5"/>
+            <circle cx="24" cy="55" r="6.5" fill="#22D3EE" opacity="0.8"/>
+            <circle cx="106" cy="55" r="13" fill="none" stroke="#22D3EE" stroke-width="3.5"/>
+            <circle cx="106" cy="55" r="6.5" fill="#22D3EE" opacity="0.8"/>
+            <path d="M 38,55 C 50,35 58,75 65,55 C 72,35 80,75 92,55" fill="none" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+          </svg>
+          <span class="nm" style="color: #22D3EE;">Rhema</span>
+          <span class="rl">Conversational AI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA FINAL ===== -->
+<section class="cta-section" id="contato">
+  <div class="cta-box">
+    <h2>Pronto para governar sua IA?</h2>
+    <p>14 dias gratis. Sem cartao. Sem atrito. Comece em 30 segundos.</p>
+    <div class="hero-buttons" style="opacity: 1;">
+      <a href="#" class="btn-primary">Comece agora</a>
+      <a href="https://wa.me/5500000000000" class="btn-secondary">WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left">
+      <div class="footer-logo">
+        <svg width="20" height="20" viewBox="0 0 72 72" fill="none">
+          <rect x="18" y="12" width="5.5" height="48" rx="1.5" fill="#4A4A4A"/>
+          <rect x="18" y="12" width="32" height="5.5" rx="1.5" fill="#4A4A4A"/>
+          <rect x="18" y="33" width="26" height="5.5" rx="1.5" fill="#4A4A4A"/>
+          <rect x="18" y="54.5" width="32" height="5.5" rx="1.5" fill="#4A4A4A"/>
+        </svg>
+        <span class="name" style="font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 14px; color: #4A4A4A;">elohim tech</span>
+      </div>
+      <div class="copyright">&copy; 2026 Elohim Tech. Todos os direitos reservados.</div>
+    </div>
+    <div class="footer-links">
+      <a href="#">Produtos</a>
+      <a href="#">Precos</a>
+      <a href="#">Sobre</a>
+      <a href="#">Contato</a>
+      <a href="#">Termos</a>
+      <a href="#">Privacidade</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

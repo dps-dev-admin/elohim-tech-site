@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memra — V4 · A Palavra que Orbita</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  body{background:#09090B;color:#EEEEE8;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
+  .page{max-width:1200px;margin:0 auto;padding:60px 32px 140px}
+
+  .header{text-align:center;margin-bottom:80px;opacity:0;animation:fadeIn .8s ease .2s forwards}
+  .header .ey{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:6px;text-transform:uppercase;color:#4A4A4A;margin-bottom:16px}
+  .header h1{font-family:'Outfit',sans-serif;font-weight:200;font-size:36px;color:#777;letter-spacing:-.5px}
+  .header h1 strong{font-weight:700;color:#EEEEE8}
+  .header .sub{font-family:'DM Sans',sans-serif;font-size:14px;color:#3A3A3A;margin-top:12px;font-style:italic;line-height:1.8;max-width:560px;margin-left:auto;margin-right:auto}
+
+  .sh{display:flex;align-items:center;gap:20px;margin:80px 0 20px;opacity:0;animation:fadeIn .5s ease forwards}
+  .sh .line{flex:1;height:1px;background:#1A1A1F}
+  .sh .label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:5px;text-transform:uppercase;color:#3A3A3A;white-space:nowrap}
+
+  .theology{max-width:640px;margin:0 auto 48px;text-align:center;opacity:0;animation:fadeIn .6s ease forwards}
+  .theology .word{font-family:'Outfit',sans-serif;font-weight:300;font-size:28px;letter-spacing:1px;margin-bottom:8px}
+  .theology .original{font-size:22px;opacity:.35;margin-bottom:16px}
+  .theology .meaning{font-family:'DM Sans',sans-serif;font-size:14px;color:#555;line-height:2;font-style:italic}
+  .theology .meaning strong{color:#888;font-weight:500}
+
+  .card{border-radius:24px;position:relative;overflow:hidden;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+  .card:hover{transform:translateY(-3px)}
+  .card-dark{background:#111114;border:1px solid #1A1A1F}
+  .card-light{background:#FAFAF8;border:1px solid #E8E5E0}
+  .card-memra{border:1px solid rgba(168,85,247,.10);background:radial-gradient(ellipse at 50% 45%,rgba(168,85,247,.04),transparent 60%),#0D0D10}
+  .ci{padding:60px 48px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:420px}
+  .ci.compact{min-height:280px;padding:40px 32px}
+
+  .mark{display:flex;flex-direction:column;align-items:center;gap:24px}
+  .mark .wm{text-align:center}
+  .mark .wm .name{font-family:'Outfit',sans-serif;font-weight:700;letter-spacing:2px;line-height:1}
+  .mark .wm .type{font-family:'JetBrains Mono',monospace;font-weight:300;letter-spacing:6px;text-transform:uppercase}
+  .mark .desc{font-family:'DM Sans',sans-serif;font-size:13px;letter-spacing:1px;opacity:.35;font-style:italic}
+  .mark .origin{font-size:15px;opacity:.25;margin-top:2px}
+  .mark .by{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:4px;text-transform:uppercase;opacity:.2}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+  @media(max-width:900px){.grid-2,.grid-3{grid-template-columns:1fr}.ci{padding:40px 24px;min-height:300px}}
+
+  .note{font-family:'DM Sans',sans-serif;font-size:13px;color:#4A4A4A;line-height:1.8;max-width:640px;margin:24px auto 0;text-align:center;font-style:italic}
+  .note strong{color:#777;font-weight:500}
+
+  .si{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .si .lb{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;color:#3A3A3A}
+  .size-test{display:flex;align-items:flex-end;justify-content:center;gap:36px;flex-wrap:wrap}
+
+  .app-icon{border-radius:22%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 32px rgba(0,0,0,.4)}
+
+  .mono-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media(max-width:768px){.mono-grid{grid-template-columns:1fr 1fr}}
+  .mc{border-radius:16px;padding:32px 20px;display:flex;align-items:center;justify-content:center;min-height:130px}
+
+  .eco-row{display:flex;align-items:center;gap:14px;padding:18px 24px;background:#111114;border:1px solid #1A1A1F;border-radius:14px;margin-bottom:10px;transition:border-color .3s ease}
+  .eco-row:hover{border-color:#2A2A30}
+  .eco-row .nm{font-family:'Outfit',sans-serif;font-weight:500;font-size:14px;letter-spacing:.5px}
+  .eco-row .rl{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;opacity:.3;margin-left:auto}
+
+  .ab{opacity:0;animation:slideUp .6s ease forwards}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .d1{animation-delay:.2s}.d2{animation-delay:.35s}.d3{animation-delay:.5s}.d4{animation-delay:.65s}.d5{animation-delay:.8s}.d6{animation-delay:.95s}.d7{animation-delay:1.1s}.d8{animation-delay:1.25s}
+
+  /* Orbit animations — each ring rotates at different speed */
+  @keyframes orbit1{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+  @keyframes orbit2{from{transform:rotate(120deg)}to{transform:rotate(480deg)}}
+  @keyframes orbit3{from{transform:rotate(240deg)}to{transform:rotate(600deg)}}
+
+  .orb1{animation:orbit1 25s linear infinite;transform-origin:65px 65px}
+  .orb2{animation:orbit2 35s linear infinite;transform-origin:65px 65px}
+  .orb3{animation:orbit3 18s linear infinite;transform-origin:65px 65px}
+
+  /* Center pulse */
+  @keyframes pulse-center{
+    0%,100%{opacity:.85;filter:drop-shadow(0 0 4px rgba(192,132,252,.3))}
+    50%{opacity:1;filter:drop-shadow(0 0 10px rgba(192,132,252,.6))}
+  }
+  .pulse-c{animation:pulse-center 3s ease-in-out infinite}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <div class="header">
+    <div class="ey">Memra · V4 · Final</div>
+    <h1><strong>Memra</strong> — A Palavra no Centro</h1>
+    <div class="sub">
+      A Mem (מ) no centro. Fragmentos da Palavra orbitando ao redor.<br>
+      Não pontos genéricos — pedaços do aramaico se materializando.
+    </div>
+  </div>
+
+  <div class="sh ab d1">
+    <div class="line"></div>
+    <div class="label">01 · Conceito A · Mem Central + Fragmentos Aramaicos</div>
+    <div class="line"></div>
+  </div>
+
+  <div class="theology ab d1" style="animation-delay:.25s">
+    <div class="meaning">
+      No centro: a letra <strong>Mem (מ)</strong> — a inicial de Memra, a Palavra.<br>
+      Na órbita: fragmentos da palavra aramaica <strong>מֵימְרָא</strong> girando ao redor —<br>
+      a Palavra se <strong>desdobrando</strong>, se <strong>materializando</strong>, gerando os agentes.
+    </div>
+  </div>
+
+  <!-- ============================================================
+       CONCEITO A: MEM CENTRAL + LETRAS ARAMAICAS ORBITANDO
+       A "מ" no centro é grande e sólida — a fonte.
+       As outras letras de מֵימְרָא orbitam em anéis,
+       cada uma em sua órbita — os agentes nascidos da Palavra.
+       Os anéis de órbita são finos e elegantes.
+       ============================================================ -->
+
+  <div class="ab d1">
+    <div class="card card-memra" style="margin-bottom:20px;">
+      <div class="ci" style="min-height:540px;">
+        <div class="mark">
+
+          <svg width="160" height="160" viewBox="0 0 130 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="mgA" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#C084FC"/>
+                <stop offset="100%" style="stop-color:#7C3AED"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Orbit rings — thin, elegant, tilted slightly for depth -->
+            <!-- Outer ring -->
+            <ellipse cx="65" cy="65" rx="58" ry="56" fill="none"
+                     stroke="#A855F7" stroke-width="0.6" opacity="0.15"
+                     transform="rotate(-8 65 65)"/>
+
+            <!-- Middle ring -->
+            <ellipse cx="65" cy="65" rx="40" ry="38" fill="none"
+                     stroke="#A855F7" stroke-width="0.8" opacity="0.2"
+                     transform="rotate(5 65 65)"/>
+
+            <!-- Inner ring -->
+            <ellipse cx="65" cy="65" rx="24" ry="23" fill="none"
+                     stroke="#A855F7" stroke-width="1" opacity="0.25"
+                     transform="rotate(-3 65 65)"/>
+
+            <!-- Orbiting aramaic letter fragments -->
+            <!-- Outer orbit: א (Aleph) and ר (Resh) -->
+            <g class="orb1">
+              <text x="65" y="10" text-anchor="middle" fill="#A855F7" font-size="11" opacity="0.6"
+                    font-family="serif" dominant-baseline="middle">א</text>
+            </g>
+            <g class="orb2">
+              <text x="120" y="80" text-anchor="middle" fill="#A855F7" font-size="10" opacity="0.45"
+                    font-family="serif" dominant-baseline="middle">ר</text>
+            </g>
+
+            <!-- Middle orbit: מ (second Mem) and י (Yod) -->
+            <g class="orb3">
+              <text x="65" y="28" text-anchor="middle" fill="#C084FC" font-size="12" opacity="0.55"
+                    font-family="serif" dominant-baseline="middle">י</text>
+            </g>
+            <g class="orb1" style="animation-duration:30s;animation-direction:reverse;">
+              <text x="25" y="65" text-anchor="middle" fill="#C084FC" font-size="11" opacity="0.5"
+                    font-family="serif" dominant-baseline="middle">מ</text>
+            </g>
+
+            <!-- Inner orbit: ְ (two dots representing vowel marks = data flowing) -->
+            <g class="orb2" style="animation-duration:15s;">
+              <circle cx="65" cy="43" r="1.5" fill="#C084FC" opacity="0.5"/>
+            </g>
+            <g class="orb3" style="animation-duration:22s;animation-direction:reverse;">
+              <circle cx="88" cy="65" r="1.5" fill="#C084FC" opacity="0.4"/>
+            </g>
+
+            <!-- CENTER: The Mem — large, solid, the source of everything -->
+            <!-- Background glow -->
+            <circle cx="65" cy="65" r="16" fill="rgba(168,85,247,0.08)"/>
+            <circle cx="65" cy="65" r="12" fill="#0D0D10"/>
+            <circle cx="65" cy="65" r="12" fill="none" stroke="url(#mgA)" stroke-width="2"/>
+
+            <!-- The Mem character — the Word itself -->
+            <text x="65" y="65" text-anchor="middle" dominant-baseline="central"
+                  fill="#C084FC" font-size="16" font-family="serif" class="pulse-c"
+                  style="font-weight:bold;">מ</text>
+          </svg>
+
+          <div class="wm">
+            <div class="name" style="font-size:50px;color:#EEEEE8;">MEMRA</div>
+            <div class="type" style="font-size:12px;color:#A855F7;margin-top:8px;">orchestrator</div>
+          </div>
+          <div class="desc" style="color:#EEEEE8;">A Palavra de onde tudo se origina</div>
+          <div class="origin" style="color:#A855F7;direction:rtl;">מֵימְרָא דַּיְיָ</div>
+          <div class="by" style="color:#EEEEE8;">Hesed Code · Elohim Tech</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="note ab d1">
+    A <strong>Mem (מ)</strong> no centro é a Palavra — sólida, inabalável, a fonte.<br>
+    Os fragmentos aramaicos de <strong>מֵימְרָא</strong> orbitam ao redor: cada letra é um <strong>agente nascido da Palavra</strong>.<br>
+    Os pontos menores são <strong>dados fluindo</strong> — a Palavra se materializando em ação.
+  </p>
+
+  <!-- ============================================================
+       CONCEITO B: MAIS ABSTRATO — Ponto central + arcos de texto
+       Para quem quer algo mais universal e menos dependente
+       de quem lê hebraico. O conceito é o mesmo: a Palavra
+       no centro, fragmentos irradiando. Mas os fragmentos
+       são arcos geométricos que CARREGAM texto dentro deles.
+       ============================================================ -->
+
+  <div class="sh ab d2">
+    <div class="line"></div>
+    <div class="label">02 · Conceito B · Arcos da Palavra</div>
+    <div class="line"></div>
+  </div>
+
+  <div class="theology ab d2" style="animation-delay:.4s">
+    <div class="meaning">
+      A mesma ideia mas mais abstrato: <strong>arcos orbitais que carregam a Palavra</strong>.<br>
+      Cada arco é um <strong>segmento de comando</strong> — como linhas de código que orbitam o core.<br>
+      O centro permanece: o <strong>ponto de origem</strong>, a Palavra imutável.
+    </div>
+  </div>
+
+  <div class="ab d2">
+    <div class="card card-memra" style="margin-bottom:20px;">
+      <div class="ci" style="min-height:540px;">
+        <div class="mark">
+
+          <svg width="160" height="160" viewBox="0 0 130 130" fill="none">
+            <defs>
+              <linearGradient id="arcG1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#C084FC;stop-opacity:0.8"/>
+                <stop offset="100%" style="stop-color:#7C3AED;stop-opacity:0.1"/>
+              </linearGradient>
+              <linearGradient id="arcG2" x1="100%" y1="0%" x2="0%" y2="0%">
+                <stop offset="0%" style="stop-color:#C084FC;stop-opacity:0.6"/>
+                <stop offset="100%" style="stop-color:#7C3AED;stop-opacity:0.05"/>
+              </linearGradient>
+              <linearGradient id="arcG3" x1="0%" y1="100%" x2="0%" y2="0%">
+                <stop offset="0%" style="stop-color:#A855F7;stop-opacity:0.7"/>
+                <stop offset="100%" style="stop-color:#7C3AED;stop-opacity:0.05"/>
+              </linearGradient>
+            </defs>
+
+            <!--
+              Three arc segments orbiting the center.
+              Each is a PARTIAL circle — not a full ring.
+              This creates a sense of motion, incompleteness,
+              things being actively generated/orchestrated.
+
+              The arcs are at different radii and angles,
+              giving depth and dynamism without being generic.
+
+              Each arc fades from bright to transparent —
+              the Word materializing, then dissolving into action.
+            -->
+
+            <!-- Arc 1: Outer, top-right sweep — longest, primary -->
+            <g class="orb1" style="animation-duration:40s;">
+              <path d="M 105,22 A 54,54 0 0,1 118,72"
+                    fill="none" stroke="url(#arcG1)" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- Small letter at the bright end -->
+              <text x="106" y="20" text-anchor="middle" fill="#C084FC" font-size="8"
+                    font-family="serif" opacity="0.7" dominant-baseline="middle">מ</text>
+            </g>
+
+            <!-- Arc 2: Middle, bottom-left sweep -->
+            <g class="orb2" style="animation-duration:32s;">
+              <path d="M 18,84 A 38,38 0 0,1 42,28"
+                    fill="none" stroke="url(#arcG2)" stroke-width="3" stroke-linecap="round"/>
+              <text x="17" y="86" text-anchor="middle" fill="#A855F7" font-size="7"
+                    font-family="serif" opacity="0.55" dominant-baseline="middle">ר</text>
+            </g>
+
+            <!-- Arc 3: Inner, right sweep — shortest, closest to core -->
+            <g class="orb3" style="animation-duration:22s;">
+              <path d="M 82,44 A 22,22 0 0,1 82,86"
+                    fill="none" stroke="url(#arcG3)" stroke-width="2.5" stroke-linecap="round"/>
+              <text x="84" y="42" text-anchor="middle" fill="#C084FC" font-size="7"
+                    font-family="serif" opacity="0.5" dominant-baseline="middle">י</text>
+            </g>
+
+            <!-- Faint structural rings for visual grounding -->
+            <circle cx="65" cy="65" r="54" fill="none" stroke="#A855F7" stroke-width="0.3" opacity="0.08" stroke-dasharray="2 6"/>
+            <circle cx="65" cy="65" r="38" fill="none" stroke="#A855F7" stroke-width="0.3" opacity="0.1" stroke-dasharray="2 6"/>
+            <circle cx="65" cy="65" r="22" fill="none" stroke="#A855F7" stroke-width="0.4" opacity="0.12" stroke-dasharray="2 4"/>
+
+            <!-- CENTER: The solid Mem -->
+            <circle cx="65" cy="65" r="13" fill="rgba(168,85,247,0.06)"/>
+            <circle cx="65" cy="65" r="10" fill="#0D0D10"/>
+            <circle cx="65" cy="65" r="10" fill="none" stroke="#A855F7" stroke-width="2"/>
+            <text x="65" y="65" text-anchor="middle" dominant-baseline="central"
+                  fill="#C084FC" font-size="13" font-family="serif" class="pulse-c"
+                  style="font-weight:bold;">מ</text>
+          </svg>
+
+          <div class="wm">
+            <div class="name" style="font-size:50px;color:#EEEEE8;">MEMRA</div>
+            <div class="type" style="font-size:12px;color:#A855F7;margin-top:8px;">orchestrator</div>
+          </div>
+          <div class="desc" style="color:#EEEEE8;">Fragmentos da Palavra em órbita perpétua</div>
+          <div class="origin" style="color:#A855F7;direction:rtl;">מֵימְרָא</div>
+          <div class="by" style="color:#EEEEE8;">Hesed Code · Elohim Tech</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="note ab d2">
+    Arcos parciais — não círculos completos. A Palavra está <strong>sempre em movimento</strong>, sempre gerando.<br>
+    Cada arco <strong>carrega uma letra aramaica</strong> na ponta brilhante — o agente nascendo da Palavra.<br>
+    Os arcos se dissolvem: a instrução é <strong>pronunciada e executada</strong>, depois some.<br>
+    As órbitas pontilhadas são a estrutura invisível — a <strong>arquitetura do comando</strong>.
+  </p>
+
+  <!-- ============================================================
+       CONCEITO C: O MAIS LIMPO — Para uso em tamanhos pequenos
+       Reduz ao essencial: centro + 3 arcos sem texto.
+       Para favicon, app icon, situações onde as letras
+       não seriam legíveis. Mantém a alma do conceito.
+       ============================================================ -->
+
+  <div class="sh ab d3">
+    <div class="line"></div>
+    <div class="label">03 · Conceito C · Redução Essencial (icon-first)</div>
+    <div class="line"></div>
+  </div>
+
+  <div class="ab d3">
+    <div class="card card-memra" style="margin-bottom:20px;">
+      <div class="ci" style="min-height:480px;">
+        <div class="mark">
+
+          <svg width="140" height="140" viewBox="0 0 130 130" fill="none">
+            <defs>
+              <linearGradient id="cArc1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#C084FC;stop-opacity:0.9"/>
+                <stop offset="100%" style="stop-color:#7C3AED;stop-opacity:0.15"/>
+              </linearGradient>
+              <linearGradient id="cArc2" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#A855F7;stop-opacity:0.75"/>
+                <stop offset="100%" style="stop-color:#7C3AED;stop-opacity:0.1"/>
+              </linearGradient>
+              <linearGradient id="cArc3" x1="50%" y1="100%" x2="50%" y2="0%">
+                <stop offset="0%" style="stop-color:#C084FC;stop-opacity:0.65"/>
+                <stop offset="100%" style="stop-color:#7C3AED;stop-opacity:0.05"/>
+              </linearGradient>
+            </defs>
+
+            <!--
+              Three arcs at different distances and angles.
+              Each starts thick/bright and fades to thin/transparent.
+              Together they create a sense of orbital motion
+              that is unique — not full circles, not dots.
+
+              The bright ends of each arc point in different
+              directions: the Word radiates in all directions.
+            -->
+
+            <!-- Arc 1: Outer, sweeps ~120° from top-right -->
+            <path d="M 98,18 A 52,52 0 0,1 117,65 A 52,52 0 0,1 98,112"
+                  fill="none" stroke="url(#cArc1)" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- Arc 2: Middle, sweeps ~100° from bottom-left -->
+            <path d="M 22,100 A 36,36 0 0,1 14,55 A 36,36 0 0,1 38,30"
+                  fill="none" stroke="url(#cArc2)" stroke-width="3.5" stroke-linecap="round"/>
+
+            <!-- Arc 3: Inner, sweeps ~90° from right -->
+            <path d="M 72,88 A 24,24 0 0,1 42,72 A 24,24 0 0,1 44,48"
+                  fill="none" stroke="url(#cArc3)" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- Bright endpoints — where the Word materializes -->
+            <circle cx="98" cy="18" r="3" fill="#C084FC" opacity="0.7"/>
+            <circle cx="22" cy="100" r="2.5" fill="#A855F7" opacity="0.6"/>
+            <circle cx="72" cy="88" r="2" fill="#C084FC" opacity="0.5"/>
+
+            <!-- CENTER -->
+            <circle cx="65" cy="65" r="11" fill="#0D0D10"/>
+            <circle cx="65" cy="65" r="11" fill="none" stroke="#A855F7" stroke-width="2.5"/>
+            <circle cx="65" cy="65" r="5.5" fill="#C084FC" class="pulse-c"/>
+          </svg>
+
+          <div class="wm">
+            <div class="name" style="font-size:50px;color:#EEEEE8;">MEMRA</div>
+            <div class="type" style="font-size:12px;color:#A855F7;margin-top:8px;">orchestrator</div>
+          </div>
+          <div class="desc" style="color:#EEEEE8;">O centro de onde a Palavra irradia</div>
+          <div class="by" style="color:#EEEEE8;">Hesed Code · Elohim Tech</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Variants -->
+  <div class="grid-2 ab d4">
+    <div class="card card-light">
+      <div class="ci compact">
+        <div class="mark">
+          <svg width="80" height="80" viewBox="0 0 130 130" fill="none">
+            <path d="M 98,18 A 52,52 0 0,1 117,65 A 52,52 0 0,1 98,112" fill="none" stroke="#7C3AED" stroke-width="4.5" stroke-linecap="round" opacity="0.6"/>
+            <path d="M 22,100 A 36,36 0 0,1 14,55 A 36,36 0 0,1 38,30" fill="none" stroke="#7C3AED" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+            <path d="M 72,88 A 24,24 0 0,1 42,72 A 24,24 0 0,1 44,48" fill="none" stroke="#7C3AED" stroke-width="3.5" stroke-linecap="round" opacity="0.4"/>
+            <circle cx="98" cy="18" r="3" fill="#7C3AED" opacity="0.5"/>
+            <circle cx="22" cy="100" r="2.5" fill="#7C3AED" opacity="0.4"/>
+            <circle cx="72" cy="88" r="2" fill="#7C3AED" opacity="0.35"/>
+            <circle cx="65" cy="65" r="11" fill="#FAFAF8"/>
+            <circle cx="65" cy="65" r="11" fill="none" stroke="#7C3AED" stroke-width="2.5"/>
+            <circle cx="65" cy="65" r="5.5" fill="#7C3AED"/>
+          </svg>
+          <div class="wm">
+            <div class="name" style="font-size:28px;color:#18181B;">MEMRA</div>
+            <div class="type" style="font-size:10px;color:#7C3AED;margin-top:4px;">orchestrator</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-dark">
+      <div class="ci compact">
+        <div class="mark">
+          <div style="display:flex;align-items:center;gap:20px;">
+            <svg width="56" height="56" viewBox="0 0 130 130" fill="none">
+              <path d="M 98,18 A 52,52 0 0,1 117,65 A 52,52 0 0,1 98,112" fill="none" stroke="#A855F7" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+              <path d="M 22,100 A 36,36 0 0,1 14,55 A 36,36 0 0,1 38,30" fill="none" stroke="#A855F7" stroke-width="3.5" stroke-linecap="round" opacity="0.45"/>
+              <path d="M 72,88 A 24,24 0 0,1 42,72 A 24,24 0 0,1 44,48" fill="none" stroke="#A855F7" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+              <circle cx="98" cy="18" r="3" fill="#C084FC" opacity="0.6"/>
+              <circle cx="22" cy="100" r="2.5" fill="#A855F7" opacity="0.5"/>
+              <circle cx="65" cy="65" r="11" fill="#111114"/>
+              <circle cx="65" cy="65" r="11" fill="none" stroke="#A855F7" stroke-width="2.5"/>
+              <circle cx="65" cy="65" r="5.5" fill="#C084FC"/>
+            </svg>
+            <div>
+              <div style="font-family:'Outfit',sans-serif;font-weight:700;font-size:28px;color:#EEEEE8;letter-spacing:2px;">MEMRA</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#A855F7;letter-spacing:5px;">ORCHESTRATOR</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="note ab d4">
+    O <strong>Conceito C</strong> é o mais versátil: funciona em qualquer tamanho sem depender de texto legível.<br>
+    Os <strong>3 arcos</strong> com pontas brilhantes são a Palavra se <strong>irradiando em 3 direções</strong> — Trindade.<br>
+    Cada arco <strong>nasce grosso e some</strong> — o comando é dado e se dissolve em execução.
+  </p>
+
+  <!-- ============================================================
+       SCALE + APP ICONS
+       ============================================================ -->
+  <div class="sh ab d5">
+    <div class="line"></div>
+    <div class="label">04 · Escala & App Icons — Conceito C</div>
+    <div class="line"></div>
+  </div>
+
+  <div class="ab d5">
+    <div class="card card-dark">
+      <div class="ci" style="min-height:300px;">
+        <div style="display:flex;gap:32px;align-items:center;flex-wrap:wrap;justify-content:center;">
+
+          <div class="si">
+            <div class="app-icon" style="width:80px;height:80px;background:linear-gradient(135deg,#A855F7,#7C3AED);">
+              <svg width="46" height="46" viewBox="0 0 130 130" fill="none">
+                <path d="M 98,18 A 52,52 0 0,1 117,65 A 52,52 0 0,1 98,112" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity="0.8"/>
+                <path d="M 22,100 A 36,36 0 0,1 14,55 A 36,36 0 0,1 38,30" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+                <path d="M 72,88 A 24,24 0 0,1 42,72 A 24,24 0 0,1 44,48" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity="0.45"/>
+                <circle cx="65" cy="65" r="7" fill="#fff" opacity="0.9"/>
+              </svg>
+            </div>
+            <div class="lb">Gradient</div>
+          </div>
+
+          <div class="si">
+            <div class="app-icon" style="width:80px;height:80px;background:#111114;border:1px solid #222;">
+              <svg width="46" height="46" viewBox="0 0 130 130" fill="none">
+                <path d="M 98,18 A 52,52 0 0,1 117,65 A 52,52 0 0,1 98,112" fill="none" stroke="#A855F7" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+                <path d="M 22,100 A 36,36 0 0,1 14,55 A 36,36 0 0,1 38,30" fill="none" stroke="#A855F7" stroke-width="3.5" stroke-linecap="round" opacity="0.45"/>
+                <path d="M 72,88 A 24,24 0 0,1 42,72 A 24,24 0 0,1 44,48" fill="none" stroke="#A855F7" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+                <circle cx="65" cy="65" r="5.5" fill="#C084FC"/>
+              </svg>
+            </div>
+            <div class="lb">Dark</div>
+          </div>
+
+          <div class="si">
+            <div class="app-icon" style="width:80px;height:80px;background:#FAFAF8;border:1px solid #E0DDD8;">
+              <svg width="46" height="46" viewBox="0 0 130 130" fill="none">
+                <path d="M 98,18 A 52,52 0 0,1 117,65 A 52,52 0 0,1 98,112" fill="none" stroke="#7C3AED" stroke-width="4.5" stroke-linecap="round" opacity="0.5"/>
+                <path d="M 22,100 A 36,36 0 0,1 14,55 A 36,36 0 0,1 38,30" fill="none" stroke="#7C3AED" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+                <path d="M 72,88 A 24,24 0 0,1 42,72 A 24,24 0 0,1 44,48" fill="none" stroke="#7C3AED" stroke-width="3.5" stroke-linecap="round" opacity="0.3"/>
+                <circle cx="65" cy="65" r="5.5" fill="#7C3AED"/>
+              </svg>
+            </div>
+            <div class="lb">Light</div>
+          </div>
+
+        </div>
+
+        <!-- Scale -->
+        <div style="display:flex;gap:28px;margin-top:32px;align-items:flex-end;justify-content:center;flex-wrap:wrap;">
+          <div class="si">
+            <svg width="64" height="64" viewBox="0 0 130 130" fill="none">
+              <path d="M 98,18 A 52,52 0 0,1 117,65 A 52,52 0 0,1 98,112" fill="none" stroke="#A855F7" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+              <path d="M 22,100 A 36,36 0 0,1 14,55 A 36,36 0 0,1 38,30" fill="none" stroke="#A855F7" stroke-width="3.5" stroke-linecap="round" opacity="0.45"/>
+              <path d="M 72,88 A 24,24 0 0,1 42,72 A 24,24 0 0,1 44,48" fill="none" stroke="#A855F7" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+              <circle cx="98" cy="18" r="3" fill="#C084FC" opacity="0.6"/>
+              <circle cx="65" cy="65" r="5.5" fill="#C084FC"/>
+            </svg>
+            <div class="lb">64px</div>
+          </div>
+          <div class="si">
+            <svg width="40" height="40" viewBox="0 0 130 130" fill="none">
+              <path d="M 98,18 A 52,52 0 0,1 117,65 A 52,52 0 0,1 98,112" fill="none" stroke="#A855F7" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+              <path d="M 22,100 A 36,36 0 0,1 14,55 A 36,36 0 0,1 38,30" fill="none" stroke="#A855F7" stroke-width="4.5" stroke-linecap="round" opacity="0.45"/>
+              <path d="M 72,88 A 24,24 0 0,1 42,72 A 24,24 0 0,1 44,48" fill="none" stroke="#A855F7" stroke-width="4" stroke-linecap="round" opacity="0.35"/>
+              <circle cx="65" cy="65" r="7" fill="#C084FC"/>
+            </svg>
+            <div class="lb">40px</div>
+          </div>
+          <div class="si">
+            <svg width="24" height="24" viewBox="0 0 130 130" fill="none">
+              <path d="M 96,16 A 54,54 0 0,1 119,65 A 54,54 0 0,1 96,114" fill="none" stroke="#A855F7" stroke-width="7" stroke-linecap="round" opacity="0.5"/>
+              <path d="M 20,102 A 38,38 0 0,1 12,55 A 38,38 0 0,1 38,28" fill="none" stroke="#A855F7" stroke-width="6" stroke-linecap="round" opacity="0.4"/>
+              <path d="M 74,90 A 26,26 0 0,1 40,72 A 26,26 0 0,1 42,46" fill="none" stroke="#A855F7" stroke-width="5" stroke-linecap="round" opacity="0.3"/>
+              <circle cx="65" cy="65" r="9" fill="#C084FC"/>
+            </svg>
+            <div class="lb">24px</div>
+          </div>
+          <div class="si">
+            <svg width="16" height="16" viewBox="0 0 130 130" fill="none">
+              <path d="M 94,14 A 56,56 0 0,1 121,65 A 56,56 0 0,1 94,116" fill="none" stroke="#A855F7" stroke-width="10" stroke-linecap="round" opacity="0.45"/>
+              <path d="M 18,104 A 40,40 0 0,1 10,55 A 40,40 0 0,1 36,26" fill="none" stroke="#A855F7" stroke-width="9" stroke-linecap="round" opacity="0.35"/>
+              <circle cx="65" cy="65" r="12" fill="#C084FC"/>
+            </svg>
+            <div class="lb">16px</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MONOCROMÁTICO
+       ============================================================ -->
+  <div class="sh ab d6">
+    <div class="line"></div>
+    <div class="label">05 · Monocromático</div>
+    <div class="line"></div>
+  </div>
+
+  <div class="mono-grid ab d6">
+    <div class="mc" style="background:#000;">
+      <svg width="52" height="52" viewBox="0 0 130 130" fill="none">
+        <path d="M 98,18 A 52,52 0 0,1 117,65 A 52,52 0 0,1 98,112" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+        <path d="M 22,100 A 36,36 0 0,1 14,55 A 36,36 0 0,1 38,30" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity="0.45"/>
+        <path d="M 72,88 A 24,24 0 0,1 42,72 A 24,24 0 0,1 44,48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+        <circle cx="65" cy="65" r="5.5" fill="#fff"/>
+      </svg>
+    </div>
+    <div class="mc" style="background:#fff;">
+      <svg width="52" height="52" viewBox="0 0 130 130" fill="none">
+        <path d="M 98,18 A 52,52 0 0,1 117,65 A 52,52 0 0,1 98,112" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+        <path d="M 22,100 A 36,36 0 0,1 14,55 A 36,36 0 0,1 38,30" fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" opacity="0.35"/>
+        <path d="M 72,88 A 24,24 0 0,1 42,72 A 24,24 0 0,1 44,48" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" opacity="0.25"/>
+        <circle cx="65" cy="65" r="5.5" fill="#000"/>
+      </svg>
+    </div>
+    <div class="mc" style="background:#000;">
+      <!-- With Mem character -->
+      <svg width="52" height="52" viewBox="0 0 130 130" fill="none">
+        <path d="M 98,18 A 52,52 0 0,1 117,65 A 52,52 0 0,1 98,112" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+        <path d="M 22,100 A 36,36 0 0,1 14,55 A 36,36 0 0,1 38,30" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity="0.4"/>
+        <path d="M 72,88 A 24,24 0 0,1 42,72 A 24,24 0 0,1 44,48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.3"/>
+        <circle cx="65" cy="65" r="10" fill="#000"/>
+        <circle cx="65" cy="65" r="10" fill="none" stroke="#fff" stroke-width="1.5"/>
+        <text x="65" y="65" text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="13" font-family="serif" style="font-weight:bold;">מ</text>
+      </svg>
+    </div>
+    <div class="mc" style="background:#fff;">
+      <!-- With Mem character -->
+      <svg width="52" height="52" viewBox="0 0 130 130" fill="none">
+        <path d="M 98,18 A 52,52 0 0,1 117,65 A 52,52 0 0,1 98,112" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+        <path d="M 22,100 A 36,36 0 0,1 14,55 A 36,36 0 0,1 38,30" fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" opacity="0.3"/>
+        <path d="M 72,88 A 24,24 0 0,1 42,72 A 24,24 0 0,1 44,48" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" opacity="0.2"/>
+        <circle cx="65" cy="65" r="10" fill="#fff"/>
+        <circle cx="65" cy="65" r="10" fill="none" stroke="#000" stroke-width="1.5"/>
+        <text x="65" y="65" text-anchor="middle" dominant-baseline="central" fill="#000" font-size="13" font-family="serif" style="font-weight:bold;">מ</text>
+      </svg>
+    </div>
+  </div>
+
+  <p class="note ab d7" style="margin-top:40px;">
+    <strong>3 conceitos, 1 alma:</strong> a Palavra no centro, fragmentos orbitando.<br><br>
+    <strong>A:</strong> Letras aramaicas visíveis — máximo significado teológico.<br>
+    <strong>B:</strong> Arcos com letras nas pontas — equilíbrio entre significado e design.<br>
+    <strong>C:</strong> Puramente geométrico — máxima escalabilidade e versatilidade.<br><br>
+    Podem ser usados juntos: <strong>C</strong> para favicon/app icon, <strong>A ou B</strong> para logo principal.
+  </p>
+
+</div>
+
+</body>
+</html>

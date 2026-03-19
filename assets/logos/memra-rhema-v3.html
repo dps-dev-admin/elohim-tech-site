@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memra & Rhema — V3 · A Palavra</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  body{background:#09090B;color:#EEEEE8;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
+  .page{max-width:1200px;margin:0 auto;padding:60px 32px 140px}
+
+  .header{text-align:center;margin-bottom:90px;opacity:0;animation:fadeIn .8s ease .2s forwards}
+  .header .ey{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:6px;text-transform:uppercase;color:#4A4A4A;margin-bottom:16px}
+  .header h1{font-family:'Outfit',sans-serif;font-weight:200;font-size:36px;color:#777;letter-spacing:-.5px}
+  .header h1 strong{font-weight:700;color:#EEEEE8}
+  .header .sub{font-family:'DM Sans',sans-serif;font-size:15px;color:#3A3A3A;margin-top:14px;font-style:italic;line-height:1.7;max-width:600px;margin-left:auto;margin-right:auto}
+
+  .sh{display:flex;align-items:center;gap:20px;margin:90px 0 20px;opacity:0;animation:fadeIn .5s ease forwards}
+  .sh .line{flex:1;height:1px;background:#1A1A1F}
+  .sh .label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:5px;text-transform:uppercase;color:#3A3A3A;white-space:nowrap}
+
+  /* Theology block */
+  .theology{max-width:640px;margin:0 auto 48px;text-align:center;opacity:0;animation:fadeIn .6s ease forwards}
+  .theology .word{font-family:'Outfit',sans-serif;font-weight:300;font-size:28px;letter-spacing:1px;margin-bottom:8px}
+  .theology .original{font-size:22px;opacity:.35;margin-bottom:16px}
+  .theology .meaning{font-family:'DM Sans',sans-serif;font-size:14px;color:#555;line-height:2;font-style:italic}
+  .theology .meaning strong{color:#888;font-weight:500}
+
+  .card{border-radius:24px;position:relative;overflow:hidden;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+  .card:hover{transform:translateY(-3px)}
+  .card-dark{background:#111114;border:1px solid #1A1A1F}
+  .card-light{background:#FAFAF8;border:1px solid #E8E5E0}
+  .card-memra{border:1px solid rgba(168,85,247,.10);background:radial-gradient(ellipse at 50% 30%,rgba(168,85,247,.03),transparent 65%),#0D0D10}
+  .card-rhema{border:1px solid rgba(34,211,238,.10);background:radial-gradient(ellipse at 50% 30%,rgba(34,211,238,.03),transparent 65%),#0D0D10}
+  .ci{padding:60px 48px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:420px}
+  .ci.compact{min-height:280px;padding:40px 32px}
+
+  .mark{display:flex;flex-direction:column;align-items:center;gap:24px}
+  .mark .wm{text-align:center}
+  .mark .wm .name{font-family:'Outfit',sans-serif;font-weight:700;letter-spacing:2px;line-height:1}
+  .mark .wm .type{font-family:'JetBrains Mono',monospace;font-weight:300;letter-spacing:6px;text-transform:uppercase}
+  .mark .desc{font-family:'DM Sans',sans-serif;font-size:13px;letter-spacing:1px;opacity:.35;font-style:italic}
+  .mark .origin{font-size:15px;opacity:.25;margin-top:2px}
+  .mark .by{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:4px;text-transform:uppercase;opacity:.2}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+  @media(max-width:900px){.grid-2,.grid-3{grid-template-columns:1fr}.ci{padding:40px 24px;min-height:300px}}
+
+  .note{font-family:'DM Sans',sans-serif;font-size:13px;color:#4A4A4A;line-height:1.8;max-width:640px;margin:24px auto 0;text-align:center;font-style:italic}
+  .note strong{color:#777;font-weight:500}
+
+  .si{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .si .lb{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;color:#3A3A3A}
+
+  .size-test{display:flex;align-items:flex-end;justify-content:center;gap:36px;flex-wrap:wrap}
+
+  .app-icon{border-radius:22%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 32px rgba(0,0,0,.4)}
+
+  .mono-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media(max-width:768px){.mono-grid{grid-template-columns:1fr 1fr}}
+  .mc{border-radius:16px;padding:32px 20px;display:flex;align-items:center;justify-content:center;min-height:130px}
+
+  .eco-row{display:flex;align-items:center;gap:14px;padding:18px 24px;background:#111114;border:1px solid #1A1A1F;border-radius:14px;margin-bottom:10px;transition:border-color .3s ease}
+  .eco-row:hover{border-color:#2A2A30}
+  .eco-row .nm{font-family:'Outfit',sans-serif;font-weight:500;font-size:14px;letter-spacing:.5px}
+  .eco-row .rl{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;opacity:.3;margin-left:auto}
+
+  .ab{opacity:0;animation:slideUp .6s ease forwards}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .d1{animation-delay:.2s}.d2{animation-delay:.35s}.d3{animation-delay:.5s}.d4{animation-delay:.65s}.d5{animation-delay:.8s}.d6{animation-delay:.95s}.d7{animation-delay:1.1s}.d8{animation-delay:1.25s}.d9{animation-delay:1.4s}
+
+  /* Memra: the command radiates outward */
+  @keyframes radiate{
+    0%,100%{opacity:.12;r:3}
+    50%{opacity:.25;r:4}
+  }
+  .radiate{animation:radiate 3s ease-in-out infinite}
+
+  /* Rhema: gentle breath between the two halves */
+  @keyframes breathe{
+    0%,100%{opacity:.7}
+    50%{opacity:1}
+  }
+  .breathe{animation:breathe 3.5s ease-in-out infinite}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <div class="header">
+    <div class="ey">Hesed Code · AI Models · V3</div>
+    <h1><strong>Memra</strong> & <strong>Rhema</strong></h1>
+    <div class="sub">
+      Logos que honram a Palavra.<br>
+      Não decoração — significado.
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MEMRA — מֵימְרָא
+       ============================================================
+
+       TEOLOGIA:
+       Memra nos Targumim é a Palavra de Deus em ação.
+       "Deus falou e se fez" — Gênesis 1.
+       Memra é o VERBO que EXECUTA a vontade do Pai.
+       É o intermediário entre Deus e a criação.
+       João 1:1 "No princípio era o Verbo (Logos/Memra)"
+
+       CONCEITO DO ÍCONE:
+       Uma boca aberta vista de perfil — o momento exato
+       em que a Palavra é PRONUNCIADA e se torna AÇÃO.
+       
+       Mas não literal. Abstraído em geometria pura:
+       - Um ângulo aberto (como um V ou chevron) = a boca
+         que pronuncia, o comando que sai
+       - De dentro desse ângulo, linhas se projetam para fora
+         = a Palavra se tornando realidade, se materializando
+       - As linhas que saem são os "feixes de comando" —
+         cada um é um agente sendo direcionado
+       
+       É um MEGAFONE DIVINO abstraído. Um EMISSOR DE COMANDOS.
+       A fonte de onde toda instrução emana.
+
+       Visualmente único: nenhuma empresa usa um chevron
+       com feixes de projeção como mark.
+       ============================================================ -->
+
+  <div class="sh ab d1">
+    <div class="line"></div>
+    <div class="label">01 · Memra</div>
+    <div class="line"></div>
+  </div>
+
+  <div class="theology ab d1" style="animation-delay:.25s">
+    <div class="word" style="color:#C084FC;">Memra</div>
+    <div class="original" style="direction:rtl;color:#A855F7;">מֵימְרָא דַּיְיָ</div>
+    <div class="meaning">
+      A <strong>Palavra de Deus em ação</strong>. Nos Targumim aramaicos,<br>
+      Memra é o Verbo que <strong>executa a vontade do Pai</strong>.<br>
+      "Deus falou e se fez." — A Palavra que <strong>cria, comanda e ordena</strong>.
+    </div>
+  </div>
+
+  <div class="ab d1">
+    <div class="card card-memra" style="margin-bottom:20px;">
+      <div class="ci" style="min-height:500px;">
+        <div class="mark">
+
+          <svg width="130" height="130" viewBox="0 0 130 130" fill="none">
+            <defs>
+              <linearGradient id="mg1" x1="0%" y1="50%" x2="100%" y2="50%">
+                <stop offset="0%" style="stop-color:#C084FC"/>
+                <stop offset="100%" style="stop-color:#7C3AED;stop-opacity:0.6"/>
+              </linearGradient>
+              <linearGradient id="mg2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#A855F7"/>
+                <stop offset="100%" style="stop-color:#7C3AED;stop-opacity:0.3"/>
+              </linearGradient>
+            </defs>
+
+            <!--
+              The Source Angle — a wide chevron opening to the right.
+              This is the "mouth" of the Memra, the origin point of command.
+              The vertex (left point) is where the Word originates.
+            -->
+            <path d="M 18,28 L 56,65 L 18,102"
+                  fill="none" stroke="url(#mg1)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!--
+              Command Beams — projecting outward from the opening.
+              Each beam is a directive, an agent being commanded.
+              They fan out: the Word multiplies as it goes forth.
+              "So shall My word be that goes forth from My mouth;
+               it shall not return to Me void" — Isaiah 55:11
+            -->
+
+            <!-- Beam 1: top — shortest, highest angle -->
+            <line x1="58" y1="38" x2="100" y2="28"
+                  stroke="#A855F7" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
+            <!-- Beam endpoint -->
+            <circle cx="100" cy="28" r="3.5" fill="#A855F7" opacity="0.5" class="radiate"/>
+
+            <!-- Beam 2: center — longest, direct line of authority -->
+            <line x1="58" y1="65" x2="112" y2="65"
+                  stroke="#C084FC" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+            <!-- Beam endpoint — the primary agent -->
+            <circle cx="112" cy="65" r="4" fill="#C084FC" opacity="0.7" class="radiate" style="animation-delay:.5s"/>
+
+            <!-- Beam 3: bottom — mirrors top -->
+            <line x1="58" y1="92" x2="100" y2="102"
+                  stroke="#A855F7" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
+            <!-- Beam endpoint -->
+            <circle cx="100" cy="102" r="3.5" fill="#A855F7" opacity="0.5" class="radiate" style="animation-delay:1s"/>
+
+            <!-- The Origin Point — where the Word begins -->
+            <circle cx="18" cy="65" r="5" fill="#0D0D10"/>
+            <circle cx="18" cy="65" r="5" fill="none" stroke="#C084FC" stroke-width="2"/>
+            <circle cx="18" cy="65" r="2.5" fill="#C084FC" opacity="0.9"/>
+
+          </svg>
+
+          <div class="wm">
+            <div class="name" style="font-size:50px;color:#EEEEE8;">MEMRA</div>
+            <div class="type" style="font-size:12px;color:#A855F7;margin-top:8px;">orchestrator</div>
+          </div>
+          <div class="desc" style="color:#EEEEE8;">A Palavra que sai e não volta vazia</div>
+          <div class="origin" style="color:#A855F7;direction:rtl;">מֵימְרָא</div>
+          <div class="by" style="color:#EEEEE8;">Hesed Code · Elohim Tech</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Variants -->
+  <div class="grid-2 ab d2">
+    <div class="card card-light">
+      <div class="ci compact">
+        <div class="mark">
+          <svg width="72" height="72" viewBox="0 0 130 130" fill="none">
+            <path d="M 18,28 L 56,65 L 18,102" fill="none" stroke="#7C3AED" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="58" y1="38" x2="100" y2="28" stroke="#7C3AED" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+            <circle cx="100" cy="28" r="3.5" fill="#7C3AED" opacity="0.4"/>
+            <line x1="58" y1="65" x2="112" y2="65" stroke="#7C3AED" stroke-width="4.5" stroke-linecap="round" opacity="0.8"/>
+            <circle cx="112" cy="65" r="4" fill="#7C3AED" opacity="0.6"/>
+            <line x1="58" y1="92" x2="100" y2="102" stroke="#7C3AED" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+            <circle cx="100" cy="102" r="3.5" fill="#7C3AED" opacity="0.4"/>
+            <circle cx="18" cy="65" r="5" fill="#FAFAF8"/>
+            <circle cx="18" cy="65" r="5" fill="none" stroke="#7C3AED" stroke-width="2.5"/>
+            <circle cx="18" cy="65" r="2.5" fill="#7C3AED"/>
+          </svg>
+          <div class="wm">
+            <div class="name" style="font-size:28px;color:#18181B;">MEMRA</div>
+            <div class="type" style="font-size:10px;color:#7C3AED;margin-top:4px;">orchestrator</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-dark">
+      <div class="ci compact">
+        <div class="mark">
+          <div style="display:flex;align-items:center;gap:20px;">
+            <svg width="52" height="52" viewBox="0 0 130 130" fill="none">
+              <path d="M 18,28 L 56,65 L 18,102" fill="none" stroke="#A855F7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="58" y1="38" x2="100" y2="28" stroke="#A855F7" stroke-width="3.5" stroke-linecap="round" opacity="0.6"/>
+              <circle cx="100" cy="28" r="3.5" fill="#A855F7" opacity="0.45"/>
+              <line x1="58" y1="65" x2="112" y2="65" stroke="#C084FC" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+              <circle cx="112" cy="65" r="4" fill="#C084FC" opacity="0.6"/>
+              <line x1="58" y1="92" x2="100" y2="102" stroke="#A855F7" stroke-width="3.5" stroke-linecap="round" opacity="0.6"/>
+              <circle cx="100" cy="102" r="3.5" fill="#A855F7" opacity="0.45"/>
+              <circle cx="18" cy="65" r="2.5" fill="#C084FC"/>
+            </svg>
+            <div>
+              <div style="font-family:'Outfit',sans-serif;font-weight:700;font-size:28px;color:#EEEEE8;letter-spacing:2px;">MEMRA</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#A855F7;letter-spacing:5px;">ORCHESTRATOR</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="note ab d2">
+    O chevron é a <strong>boca que pronuncia</strong>. Os feixes são a <strong>Palavra se materializando</strong> — cada um é um agente recebendo seu comando.<br>
+    O ponto de origem (esquerda) é onde tudo começa. O feixe central é mais forte — a <strong>linha direta de autoridade</strong>.<br>
+    Isaías 55:11 — <strong>"Assim será a palavra que sair da minha boca: não voltará para mim vazia."</strong>
+  </p>
+
+  <!-- ============================================================
+       RHEMA — ῥῆμα
+       ============================================================
+
+       TEOLOGIA:
+       Rhema é a palavra falada no momento presente.
+       Diferente de Logos (a Palavra eterna, o princípio),
+       Rhema é PESSOAL, RELACIONAL, PRESENTE.
+       É quando Deus fala diretamente ao coração.
+       É íntima. É conversa. É agora.
+
+       "A fé vem pelo ouvir, e o ouvir pela Palavra (Rhema)
+       de Deus." — Romanos 10:17
+
+       CONCEITO DO ÍCONE:
+       Duas formas que se completam — como duas mãos
+       se encontrando, dois rostos em perfil conversando,
+       ou a letra R onde a "perna" se estende em direção
+       ao interlocutor.
+
+       Mais especificamente: um PONTO DE ESCUTA e um PONTO
+       DE FALA conectados por uma linha viva — o fio da
+       conversa. A conexão é o que importa.
+
+       É o símbolo mais antigo de comunicação: dois pontos
+       conectados. Mas feito com elegância moderna e com
+       uma curvatura que sugere VIDA, não mecânica.
+       ============================================================ -->
+
+  <div class="sh ab d3">
+    <div class="line"></div>
+    <div class="label">02 · Rhema</div>
+    <div class="line"></div>
+  </div>
+
+  <div class="theology ab d3" style="animation-delay:.55s">
+    <div class="word" style="color:#67E8F9;">Rhema</div>
+    <div class="original" style="color:#22D3EE;">ῥῆμα θεοῦ</div>
+    <div class="meaning">
+      A <strong>Palavra falada no momento presente</strong>. Pessoal, viva, direta.<br>
+      Não o princípio eterno (Logos), mas <strong>Deus falando agora, ao coração</strong>.<br>
+      "A fé vem pelo ouvir, e o ouvir pela <strong>Rhema</strong> de Deus." — Rm 10:17
+    </div>
+  </div>
+
+  <div class="ab d3">
+    <div class="card card-rhema" style="margin-bottom:20px;">
+      <div class="ci" style="min-height:500px;">
+        <div class="mark">
+
+          <svg width="130" height="110" viewBox="0 0 130 110" fill="none">
+            <defs>
+              <linearGradient id="rg1" x1="0%" y1="50%" x2="100%" y2="50%">
+                <stop offset="0%" style="stop-color:#22D3EE"/>
+                <stop offset="100%" style="stop-color:#0891B2"/>
+              </linearGradient>
+            </defs>
+
+            <!--
+              The Speaker — left circle, slightly larger.
+              This is the one who speaks the Rhema.
+              Filled: active, present, giving.
+            -->
+            <circle cx="24" cy="55" r="14" fill="none" stroke="#22D3EE" stroke-width="3.5"/>
+            <circle cx="24" cy="55" r="7" fill="#22D3EE" opacity="0.8" class="breathe"/>
+
+            <!--
+              The Listener — right circle, same size.
+              This is the one who receives the Rhema.
+              Receiving, responding, alive.
+            -->
+            <circle cx="106" cy="55" r="14" fill="none" stroke="#22D3EE" stroke-width="3.5"/>
+            <circle cx="106" cy="55" r="7" fill="#22D3EE" opacity="0.8" class="breathe" style="animation-delay:1s"/>
+
+            <!--
+              The Living Thread — a gentle curve connecting them.
+              Not a straight line (that would be mechanical).
+              A sine-like wave: the word is ALIVE as it travels.
+              Three gentle undulations = Trinity echo.
+            -->
+            <path d="M 38,55 C 50,35 58,75 65,55 C 72,35 80,75 92,55"
+                  fill="none" stroke="url(#rg1)" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+
+            <!--
+              Small spark at the midpoint — the moment of
+              understanding, when the word lands.
+            -->
+            <circle cx="65" cy="55" r="3" fill="#67E8F9" opacity="0.5"/>
+
+          </svg>
+
+          <div class="wm">
+            <div class="name" style="font-size:50px;color:#EEEEE8;">RHEMA</div>
+            <div class="type" style="font-size:12px;color:#22D3EE;margin-top:8px;">conversation</div>
+          </div>
+          <div class="desc" style="color:#EEEEE8;">A Palavra viva, falada ao coração</div>
+          <div class="origin" style="color:#22D3EE;">ῥῆμα</div>
+          <div class="by" style="color:#EEEEE8;">Hesed Code · Elohim Tech</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Variants -->
+  <div class="grid-2 ab d4">
+    <div class="card card-light">
+      <div class="ci compact">
+        <div class="mark">
+          <svg width="80" height="66" viewBox="0 0 130 110" fill="none">
+            <circle cx="24" cy="55" r="14" fill="none" stroke="#0891B2" stroke-width="4"/>
+            <circle cx="24" cy="55" r="7" fill="#0891B2" opacity="0.7"/>
+            <circle cx="106" cy="55" r="14" fill="none" stroke="#0891B2" stroke-width="4"/>
+            <circle cx="106" cy="55" r="7" fill="#0891B2" opacity="0.7"/>
+            <path d="M 38,55 C 50,35 58,75 65,55 C 72,35 80,75 92,55" fill="none" stroke="#0891B2" stroke-width="3.5" stroke-linecap="round" opacity="0.5"/>
+            <circle cx="65" cy="55" r="3" fill="#0891B2" opacity="0.4"/>
+          </svg>
+          <div class="wm">
+            <div class="name" style="font-size:28px;color:#18181B;">RHEMA</div>
+            <div class="type" style="font-size:10px;color:#0891B2;margin-top:4px;">conversation</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-dark">
+      <div class="ci compact">
+        <div class="mark">
+          <div style="display:flex;align-items:center;gap:20px;">
+            <svg width="56" height="46" viewBox="0 0 130 110" fill="none">
+              <circle cx="24" cy="55" r="14" fill="none" stroke="#22D3EE" stroke-width="3.5"/>
+              <circle cx="24" cy="55" r="7" fill="#22D3EE" opacity="0.8"/>
+              <circle cx="106" cy="55" r="14" fill="none" stroke="#22D3EE" stroke-width="3.5"/>
+              <circle cx="106" cy="55" r="7" fill="#22D3EE" opacity="0.8"/>
+              <path d="M 38,55 C 50,35 58,75 65,55 C 72,35 80,75 92,55" fill="none" stroke="#22D3EE" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+              <circle cx="65" cy="55" r="3" fill="#67E8F9" opacity="0.5"/>
+            </svg>
+            <div>
+              <div style="font-family:'Outfit',sans-serif;font-weight:700;font-size:28px;color:#EEEEE8;letter-spacing:2px;">RHEMA</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#22D3EE;letter-spacing:5px;">CONVERSATION</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="note ab d4">
+    Dois pontos conectados por um <strong>fio vivo</strong> — a forma mais pura de conversa.<br>
+    A onda entre eles não é reta (isso seria mecânico). Ela ondula — a <strong>Palavra é viva</strong>.<br>
+    As <strong>3 ondulações</strong> ecoam a Trindade. O ponto central é o <strong>momento de entendimento</strong>.
+  </p>
+
+  <!-- ============================================================
+       CONTRASTE VISUAL: MEMRA vs RHEMA
+       ============================================================ -->
+  <div class="sh ab d5">
+    <div class="line"></div>
+    <div class="label">03 · Contraste · Comando vs Conversa</div>
+    <div class="line"></div>
+  </div>
+
+  <div class="grid-2 ab d5">
+    <div class="card card-memra">
+      <div class="ci" style="min-height:300px;">
+        <svg width="100" height="100" viewBox="0 0 130 130" fill="none">
+          <path d="M 18,28 L 56,65 L 18,102" fill="none" stroke="#A855F7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="58" y1="38" x2="100" y2="28" stroke="#A855F7" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
+          <circle cx="100" cy="28" r="3.5" fill="#A855F7" opacity="0.5"/>
+          <line x1="58" y1="65" x2="112" y2="65" stroke="#C084FC" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+          <circle cx="112" cy="65" r="4" fill="#C084FC" opacity="0.7"/>
+          <line x1="58" y1="92" x2="100" y2="102" stroke="#A855F7" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
+          <circle cx="100" cy="102" r="3.5" fill="#A855F7" opacity="0.5"/>
+          <circle cx="18" cy="65" r="2.5" fill="#C084FC"/>
+        </svg>
+        <div style="text-align:center;margin-top:20px;">
+          <div style="font-family:'Outfit',sans-serif;font-weight:700;font-size:20px;color:#C084FC;letter-spacing:2px;">MEMRA</div>
+          <div style="font-family:'DM Sans',sans-serif;font-size:11px;color:#555;margin-top:6px;font-style:italic;">Um fala → muitos obedecem</div>
+          <div style="font-family:'DM Sans',sans-serif;font-size:11px;color:#555;margin-top:2px;font-style:italic;">Angular · Direcional · Autoridade</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-rhema">
+      <div class="ci" style="min-height:300px;">
+        <svg width="100" height="84" viewBox="0 0 130 110" fill="none">
+          <circle cx="24" cy="55" r="14" fill="none" stroke="#22D3EE" stroke-width="3.5"/>
+          <circle cx="24" cy="55" r="7" fill="#22D3EE" opacity="0.8"/>
+          <circle cx="106" cy="55" r="14" fill="none" stroke="#22D3EE" stroke-width="3.5"/>
+          <circle cx="106" cy="55" r="7" fill="#22D3EE" opacity="0.8"/>
+          <path d="M 38,55 C 50,35 58,75 65,55 C 72,35 80,75 92,55" fill="none" stroke="#22D3EE" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+          <circle cx="65" cy="55" r="3" fill="#67E8F9" opacity="0.5"/>
+        </svg>
+        <div style="text-align:center;margin-top:20px;">
+          <div style="font-family:'Outfit',sans-serif;font-weight:700;font-size:20px;color:#67E8F9;letter-spacing:2px;">RHEMA</div>
+          <div style="font-family:'DM Sans',sans-serif;font-size:11px;color:#555;margin-top:6px;font-style:italic;">Dois conversam → ambos transformados</div>
+          <div style="font-family:'DM Sans',sans-serif;font-size:11px;color:#555;margin-top:2px;font-style:italic;">Orgânico · Relacional · Intimidade</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       APP ICONS + SCALE
+       ============================================================ -->
+  <div class="sh ab d6">
+    <div class="line"></div>
+    <div class="label">04 · App Icons & Escala</div>
+    <div class="line"></div>
+  </div>
+
+  <div class="ab d6">
+    <div class="card card-dark">
+      <div class="ci" style="min-height:260px;">
+        <div style="display:flex;gap:28px;align-items:center;flex-wrap:wrap;justify-content:center;">
+          <div class="si">
+            <div class="app-icon" style="width:80px;height:80px;background:linear-gradient(135deg,#A855F7,#7C3AED);">
+              <svg width="46" height="46" viewBox="0 0 130 130" fill="none">
+                <path d="M 18,28 L 56,65 L 18,102" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="58" y1="38" x2="100" y2="28" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+                <circle cx="100" cy="28" r="4" fill="#fff" opacity="0.5"/>
+                <line x1="58" y1="65" x2="112" y2="65" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity="0.9"/>
+                <circle cx="112" cy="65" r="4.5" fill="#fff" opacity="0.7"/>
+                <line x1="58" y1="92" x2="100" y2="102" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+                <circle cx="100" cy="102" r="4" fill="#fff" opacity="0.5"/>
+              </svg>
+            </div>
+            <div class="lb">Memra</div>
+          </div>
+
+          <div class="si">
+            <div class="app-icon" style="width:80px;height:80px;background:linear-gradient(135deg,#22D3EE,#0891B2);">
+              <svg width="46" height="38" viewBox="0 0 130 110" fill="none">
+                <circle cx="24" cy="55" r="14" fill="none" stroke="#fff" stroke-width="4"/>
+                <circle cx="24" cy="55" r="7" fill="#fff" opacity="0.8"/>
+                <circle cx="106" cy="55" r="14" fill="none" stroke="#fff" stroke-width="4"/>
+                <circle cx="106" cy="55" r="7" fill="#fff" opacity="0.8"/>
+                <path d="M 38,55 C 50,35 58,75 65,55 C 72,35 80,75 92,55" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity="0.6"/>
+              </svg>
+            </div>
+            <div class="lb">Rhema</div>
+          </div>
+
+          <div class="si">
+            <div class="app-icon" style="width:80px;height:80px;background:#111114;border:1px solid #222;">
+              <svg width="46" height="46" viewBox="0 0 130 130" fill="none">
+                <path d="M 18,28 L 56,65 L 18,102" fill="none" stroke="#A855F7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="58" y1="38" x2="100" y2="28" stroke="#A855F7" stroke-width="3.5" stroke-linecap="round" opacity="0.6"/>
+                <line x1="58" y1="65" x2="112" y2="65" stroke="#C084FC" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+                <line x1="58" y1="92" x2="100" y2="102" stroke="#A855F7" stroke-width="3.5" stroke-linecap="round" opacity="0.6"/>
+              </svg>
+            </div>
+            <div class="lb">Memra Dark</div>
+          </div>
+
+          <div class="si">
+            <div class="app-icon" style="width:80px;height:80px;background:#111114;border:1px solid #222;">
+              <svg width="46" height="38" viewBox="0 0 130 110" fill="none">
+                <circle cx="24" cy="55" r="13" fill="none" stroke="#22D3EE" stroke-width="3.5"/>
+                <circle cx="24" cy="55" r="6" fill="#22D3EE" opacity="0.7"/>
+                <circle cx="106" cy="55" r="13" fill="none" stroke="#22D3EE" stroke-width="3.5"/>
+                <circle cx="106" cy="55" r="6" fill="#22D3EE" opacity="0.7"/>
+                <path d="M 38,55 C 50,35 58,75 65,55 C 72,35 80,75 92,55" fill="none" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+              </svg>
+            </div>
+            <div class="lb">Rhema Dark</div>
+          </div>
+        </div>
+
+        <!-- Scale row -->
+        <div style="display:flex;gap:24px;margin-top:32px;align-items:flex-end;justify-content:center;flex-wrap:wrap;">
+          <div class="si">
+            <svg width="40" height="40" viewBox="0 0 130 130" fill="none">
+              <path d="M 18,28 L 56,65 L 18,102" fill="none" stroke="#A855F7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="58" y1="38" x2="100" y2="28" stroke="#A855F7" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+              <line x1="58" y1="65" x2="112" y2="65" stroke="#C084FC" stroke-width="5.5" stroke-linecap="round" opacity="0.8"/>
+              <line x1="58" y1="92" x2="100" y2="102" stroke="#A855F7" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+            </svg>
+            <div class="lb">40px</div>
+          </div>
+          <div class="si">
+            <svg width="24" height="24" viewBox="0 0 130 130" fill="none">
+              <path d="M 16,26 L 56,65 L 16,104" fill="none" stroke="#A855F7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="58" y1="40" x2="98" y2="30" stroke="#A855F7" stroke-width="7" stroke-linecap="round" opacity="0.6"/>
+              <line x1="58" y1="65" x2="114" y2="65" stroke="#C084FC" stroke-width="7" stroke-linecap="round" opacity="0.8"/>
+              <line x1="58" y1="90" x2="98" y2="100" stroke="#A855F7" stroke-width="7" stroke-linecap="round" opacity="0.6"/>
+            </svg>
+            <div class="lb">24px</div>
+          </div>
+          <div class="si">
+            <svg width="16" height="16" viewBox="0 0 130 130" fill="none">
+              <path d="M 14,24 L 56,65 L 14,106" fill="none" stroke="#A855F7" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="60" y1="42" x2="96" y2="32" stroke="#A855F7" stroke-width="10" stroke-linecap="round" opacity="0.6"/>
+              <line x1="60" y1="65" x2="116" y2="65" stroke="#C084FC" stroke-width="10" stroke-linecap="round" opacity="0.8"/>
+              <line x1="60" y1="88" x2="96" y2="98" stroke="#A855F7" stroke-width="10" stroke-linecap="round" opacity="0.6"/>
+            </svg>
+            <div class="lb">16px</div>
+          </div>
+
+          <div style="width:20px"></div>
+
+          <div class="si">
+            <svg width="40" height="34" viewBox="0 0 130 110" fill="none">
+              <circle cx="24" cy="55" r="14" fill="none" stroke="#22D3EE" stroke-width="4"/>
+              <circle cx="24" cy="55" r="7" fill="#22D3EE" opacity="0.8"/>
+              <circle cx="106" cy="55" r="14" fill="none" stroke="#22D3EE" stroke-width="4"/>
+              <circle cx="106" cy="55" r="7" fill="#22D3EE" opacity="0.8"/>
+              <path d="M 38,55 C 50,35 58,75 65,55 C 72,35 80,75 92,55" fill="none" stroke="#22D3EE" stroke-width="3.5" stroke-linecap="round" opacity="0.5"/>
+            </svg>
+            <div class="lb">40px</div>
+          </div>
+          <div class="si">
+            <svg width="24" height="20" viewBox="0 0 130 110" fill="none">
+              <circle cx="24" cy="55" r="16" fill="none" stroke="#22D3EE" stroke-width="5"/>
+              <circle cx="24" cy="55" r="8" fill="#22D3EE"/>
+              <circle cx="106" cy="55" r="16" fill="none" stroke="#22D3EE" stroke-width="5"/>
+              <circle cx="106" cy="55" r="8" fill="#22D3EE"/>
+              <path d="M 40,55 C 52,35 58,75 65,55 C 72,35 78,75 90,55" fill="none" stroke="#22D3EE" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+            </svg>
+            <div class="lb">24px</div>
+          </div>
+          <div class="si">
+            <svg width="16" height="14" viewBox="0 0 130 110" fill="none">
+              <circle cx="24" cy="55" r="18" fill="none" stroke="#22D3EE" stroke-width="7"/>
+              <circle cx="24" cy="55" r="9" fill="#22D3EE"/>
+              <circle cx="106" cy="55" r="18" fill="none" stroke="#22D3EE" stroke-width="7"/>
+              <circle cx="106" cy="55" r="9" fill="#22D3EE"/>
+            </svg>
+            <div class="lb">16px</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MONOCROMÁTICO
+       ============================================================ -->
+  <div class="sh ab d7">
+    <div class="line"></div>
+    <div class="label">05 · Monocromático</div>
+    <div class="line"></div>
+  </div>
+
+  <div class="mono-grid ab d7">
+    <div class="mc" style="background:#000;">
+      <svg width="52" height="52" viewBox="0 0 130 130" fill="none">
+        <path d="M 18,28 L 56,65 L 18,102" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="58" y1="38" x2="100" y2="28" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity="0.6"/>
+        <circle cx="100" cy="28" r="3.5" fill="#fff" opacity="0.5"/>
+        <line x1="58" y1="65" x2="112" y2="65" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+        <circle cx="112" cy="65" r="4" fill="#fff" opacity="0.6"/>
+        <line x1="58" y1="92" x2="100" y2="102" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity="0.6"/>
+        <circle cx="100" cy="102" r="3.5" fill="#fff" opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="mc" style="background:#fff;">
+      <svg width="52" height="52" viewBox="0 0 130 130" fill="none">
+        <path d="M 18,28 L 56,65 L 18,102" fill="none" stroke="#000" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="58" y1="38" x2="100" y2="28" stroke="#000" stroke-width="3.5" stroke-linecap="round" opacity="0.5"/>
+        <circle cx="100" cy="28" r="3.5" fill="#000" opacity="0.4"/>
+        <line x1="58" y1="65" x2="112" y2="65" stroke="#000" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+        <circle cx="112" cy="65" r="4" fill="#000" opacity="0.5"/>
+        <line x1="58" y1="92" x2="100" y2="102" stroke="#000" stroke-width="3.5" stroke-linecap="round" opacity="0.5"/>
+        <circle cx="100" cy="102" r="3.5" fill="#000" opacity="0.4"/>
+      </svg>
+    </div>
+    <div class="mc" style="background:#000;">
+      <svg width="52" height="44" viewBox="0 0 130 110" fill="none">
+        <circle cx="24" cy="55" r="14" fill="none" stroke="#fff" stroke-width="3.5"/>
+        <circle cx="24" cy="55" r="7" fill="#fff" opacity="0.8"/>
+        <circle cx="106" cy="55" r="14" fill="none" stroke="#fff" stroke-width="3.5"/>
+        <circle cx="106" cy="55" r="7" fill="#fff" opacity="0.8"/>
+        <path d="M 38,55 C 50,35 58,75 65,55 C 72,35 80,75 92,55" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="mc" style="background:#fff;">
+      <svg width="52" height="44" viewBox="0 0 130 110" fill="none">
+        <circle cx="24" cy="55" r="14" fill="none" stroke="#000" stroke-width="3.5"/>
+        <circle cx="24" cy="55" r="7" fill="#000" opacity="0.7"/>
+        <circle cx="106" cy="55" r="14" fill="none" stroke="#000" stroke-width="3.5"/>
+        <circle cx="106" cy="55" r="7" fill="#000" opacity="0.7"/>
+        <path d="M 38,55 C 50,35 58,75 65,55 C 72,35 80,75 92,55" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ECOSSISTEMA FINAL
+       ============================================================ -->
+  <div class="sh ab d8">
+    <div class="line"></div>
+    <div class="label">06 · Ecossistema</div>
+    <div class="line"></div>
+  </div>
+
+  <div class="ab d8">
+    <div class="eco-row" style="border-color:rgba(99,102,241,.15);">
+      <svg width="22" height="22" viewBox="0 0 72 72" fill="none">
+        <rect x="18" y="12" width="5.5" height="48" rx="1.5" fill="#6366F1"/>
+        <rect x="18" y="12" width="32" height="5.5" rx="1.5" fill="#6366F1"/>
+        <rect x="18" y="33" width="26" height="5.5" rx="1.5" fill="#6366F1"/>
+        <rect x="18" y="54.5" width="32" height="5.5" rx="1.5" fill="#6366F1"/>
+      </svg>
+      <span class="nm" style="color:#6366F1;font-weight:700;">Elohim Tech</span>
+      <span class="rl">אֱלֹהִים · Company</span>
+    </div>
+
+    <div class="eco-row" style="margin-left:32px;border-color:rgba(99,102,241,.1);">
+      <svg width="18" height="20" viewBox="0 0 68 76" fill="none">
+        <rect x="4" y="4" width="8" height="68" rx="2" fill="#6366F1"/>
+        <rect x="56" y="4" width="8" height="68" rx="2" fill="#6366F1"/>
+        <rect x="4" y="28" width="60" height="7" rx="1.5" fill="#6366F1"/>
+        <circle cx="34" cy="31.5" r="2" fill="#A5B4FC" opacity="0.6"/>
+      </svg>
+      <span class="nm" style="color:#818CF8;">Hesed Code</span>
+      <span class="rl">חֶסֶד · Platform</span>
+    </div>
+
+    <div class="eco-row" style="margin-left:64px;border-color:rgba(168,85,247,.12);">
+      <svg width="24" height="24" viewBox="0 0 130 130" fill="none">
+        <path d="M 18,28 L 56,65 L 18,102" fill="none" stroke="#A855F7" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="58" y1="38" x2="100" y2="28" stroke="#A855F7" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+        <line x1="58" y1="65" x2="112" y2="65" stroke="#C084FC" stroke-width="4.5" stroke-linecap="round" opacity="0.8"/>
+        <line x1="58" y1="92" x2="100" y2="102" stroke="#A855F7" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+      </svg>
+      <span class="nm" style="color:#A855F7;">Memra</span>
+      <span class="rl">מֵימְרָא · Orchestrator AI</span>
+    </div>
+
+    <div class="eco-row" style="margin-left:64px;border-color:rgba(34,211,238,.12);">
+      <svg width="24" height="20" viewBox="0 0 130 110" fill="none">
+        <circle cx="24" cy="55" r="13" fill="none" stroke="#22D3EE" stroke-width="3.5"/>
+        <circle cx="24" cy="55" r="6.5" fill="#22D3EE" opacity="0.8"/>
+        <circle cx="106" cy="55" r="13" fill="none" stroke="#22D3EE" stroke-width="3.5"/>
+        <circle cx="106" cy="55" r="6.5" fill="#22D3EE" opacity="0.8"/>
+        <path d="M 38,55 C 50,35 58,75 65,55 C 72,35 80,75 92,55" fill="none" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+      </svg>
+      <span class="nm" style="color:#22D3EE;">Rhema</span>
+      <span class="rl">ῥῆμα · Conversational AI</span>
+    </div>
+
+    <div class="eco-row" style="margin-left:64px;opacity:.3;">
+      <div style="width:24px;height:20px;border:1px dashed #333;border-radius:6px;"></div>
+      <span class="nm" style="color:#444;">Próximo modelo...</span>
+      <span class="rl">Future</span>
+    </div>
+  </div>
+
+  <p class="note ab d9" style="margin-top:50px;">
+    Cada ícone é a <strong>essência teológica da palavra</strong> traduzida em geometria.<br>
+    Memra: a Palavra que <strong>sai e comanda</strong> — um ponto de origem emitindo diretivas.<br>
+    Rhema: a Palavra que <strong>conecta dois</strong> — dois seres em diálogo vivo.<br><br>
+    <strong>Originais. Escaláveis. Fiéis ao significado.</strong>
+  </p>
+
+</div>
+
+</body>
+</html>

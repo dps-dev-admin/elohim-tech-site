@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elohim Tech — IA que aprende, governa e entrega</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #09090B;
+    --bg-card: #111114;
+    --bg-card-hover: #151518;
+    --border: #1A1A1F;
+    --border-hover: #2A2A30;
+    --text: #EEEEE8;
+    --text-muted: #888;
+    --text-dim: #4A4A4A;
+    --indigo: #6366F1;
+    --indigo-light: #818CF8;
+    --indigo-deep: #4338CA;
+    --purple: #A855F7;
+    --purple-light: #C084FC;
+    --cyan: #22D3EE;
+    --cyan-light: #67E8F9;
+    --green: #22C55E;
+    --radius: 24px;
+    --radius-sm: 14px;
+  }
+
+  body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.6; overflow-x: hidden; }
+
+  /* ===== NAV ===== */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; backdrop-filter: blur(24px); border-bottom: 1px solid rgba(255,255,255,0.06); padding: 0 32px; transition: background 0.3s; }
+  .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nav-logo .name { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 20px; color: var(--text); }
+  .nav-logo .tech { font-family: 'Outfit', sans-serif; font-weight: 300; font-size: 11px; color: var(--indigo); letter-spacing: 4px; text-transform: uppercase; }
+  .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+  .nav-links a { font-size: 13px; color: rgba(238,238,232,0.6); text-decoration: none; transition: color 0.2s; font-weight: 400; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta { background: var(--indigo); color: white !important; padding: 8px 20px; border-radius: 8px; font-weight: 600; font-size: 12px !important; transition: all 0.2s; }
+  .nav-cta:hover { background: var(--indigo-deep); transform: translateY(-1px); }
+
+  /* ===== HERO — LIGHT GRADIENT TOP ===== */
+  .hero-wrap {
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse 120% 80% at 50% -20%, rgba(99,102,241,0.15), transparent 70%),
+                radial-gradient(ellipse 80% 60% at 80% 10%, rgba(168,85,247,0.08), transparent 50%),
+                radial-gradient(ellipse 80% 60% at 20% 10%, rgba(34,211,238,0.06), transparent 50%);
+  }
+
+  .hero { max-width: 1200px; margin: 0 auto; padding: 140px 32px 100px; text-align: center; position: relative; }
+
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 100px; padding: 6px 16px; margin-bottom: 32px; font-size: 12px; color: rgba(238,238,232,0.7); opacity: 0; animation: fadeIn 0.5s ease 0.1s forwards; backdrop-filter: blur(8px); }
+  .hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse-dot 2s ease-in-out infinite; }
+
+  .hero h1 { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: clamp(42px, 6.5vw, 76px); line-height: 1.02; letter-spacing: -3px; margin-bottom: 28px; opacity: 0; animation: slideUp 0.7s ease 0.2s forwards; }
+  .hero h1 .gradient { background: linear-gradient(135deg, #A5B4FC, var(--purple-light), var(--cyan-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  .hero .subtitle { font-family: 'DM Sans', sans-serif; font-size: 19px; color: rgba(238,238,232,0.55); max-width: 540px; margin: 0 auto 44px; line-height: 1.8; opacity: 0; animation: fadeIn 0.6s ease 0.4s forwards; }
+
+  .hero-buttons { display: flex; gap: 14px; justify-content: center; opacity: 0; animation: slideUp 0.6s ease 0.5s forwards; }
+  .btn-primary { background: var(--indigo); color: white; padding: 14px 36px; border-radius: 12px; font-weight: 600; font-size: 15px; border: none; cursor: pointer; text-decoration: none; transition: all 0.25s; box-shadow: 0 4px 20px rgba(99,102,241,0.3); }
+  .btn-primary:hover { background: var(--indigo-deep); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(99,102,241,0.4); }
+  .btn-ghost { background: transparent; color: var(--text); padding: 14px 36px; border-radius: 12px; font-weight: 500; font-size: 15px; border: 1px solid rgba(255,255,255,0.1); cursor: pointer; text-decoration: none; transition: all 0.2s; }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.03); }
+
+  /* Animated orbital behind hero text */
+  .hero-orbital { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 600px; height: 600px; opacity: 0.12; pointer-events: none; z-index: 0; }
+  .hero > * { position: relative; z-index: 1; }
+
+  @keyframes spin-slow { from { transform: translate(-50%,-50%) rotate(0deg); } to { transform: translate(-50%,-50%) rotate(360deg); } }
+  @keyframes spin-reverse { from { transform: translate(-50%,-50%) rotate(0deg); } to { transform: translate(-50%,-50%) rotate(-360deg); } }
+
+  /* ===== SECTION COMMON ===== */
+  .section { max-width: 1200px; margin: 0 auto; padding: 100px 32px; }
+  .section-header { text-align: center; margin-bottom: 64px; }
+  .section-header .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 5px; text-transform: uppercase; color: var(--indigo); margin-bottom: 16px; }
+  .section-header h2 { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(32px, 4vw, 48px); letter-spacing: -1px; margin-bottom: 16px; }
+  .section-header p { font-family: 'DM Sans', sans-serif; color: var(--text-muted); font-size: 17px; max-width: 520px; margin: 0 auto; line-height: 1.7; }
+
+  /* ===== STATS ROW ===== */
+  .stats-row { display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; padding: 48px 0; }
+  .stat { text-align: center; }
+  .stat .num { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 44px; letter-spacing: -2px; background: linear-gradient(135deg, var(--indigo-light), var(--purple-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .stat .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 3px; color: var(--text-dim); text-transform: uppercase; margin-top: 4px; }
+
+  /* ===== CARDS ===== */
+  .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); transition: all 0.3s ease; position: relative; overflow: hidden; }
+  .card:hover { border-color: var(--border-hover); transform: translateY(-3px); }
+  .card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--indigo), transparent); opacity: 0; transition: opacity 0.3s; }
+  .card:hover::after { opacity: 0.4; }
+
+  /* ===== MODELS BAR ===== */
+  .models-bar { max-width: 1200px; margin: 0 auto; padding: 0 32px 60px; }
+  .models-bar-inner { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px 40px; }
+  .models-bar .title { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 5px; text-transform: uppercase; color: var(--text-dim); text-align: center; margin-bottom: 24px; }
+  .provider-row { display: flex; align-items: center; justify-content: center; gap: 40px; flex-wrap: wrap; }
+  .provider { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .provider .name { font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 15px; }
+  .provider .tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+  .tag { font-family: 'JetBrains Mono', monospace; font-size: 9px; padding: 4px 10px; border-radius: 6px; letter-spacing: 0.5px; }
+  .tag-indigo { background: rgba(99,102,241,0.1); color: var(--indigo-light); }
+  .tag-cyan { background: rgba(34,211,238,0.1); color: var(--cyan-light); }
+  .tag-purple { background: rgba(168,85,247,0.1); color: var(--purple-light); }
+  .tag-green { background: rgba(34,197,94,0.1); color: var(--green); }
+  .divider-v { width: 1px; height: 36px; background: var(--border); }
+
+  /* ===== UNIQUE SECTION ===== */
+  .unique-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .unique-card { padding: 36px 28px; }
+  .unique-card .icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+  .unique-card h3 { font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 17px; margin-bottom: 8px; letter-spacing: -0.2px; }
+  .unique-card p { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+
+  /* ===== HOW IT WORKS ===== */
+  .how-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; align-items: start; }
+  .how-card { padding: 40px 28px; }
+  .how-card .tag-top { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 14px; }
+  .how-card h3 { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 22px; margin-bottom: 8px; }
+  .how-card p { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.7; }
+  .code-block { background: #0A0A0C; border: 1px solid #1A1A1F; border-radius: 12px; padding: 16px; text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 2; }
+  .feat-list { margin-top: 18px; display: flex; flex-direction: column; gap: 8px; text-align: left; }
+  .feat-list div { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); }
+  .how-center { display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 100px; }
+  .how-center .line { width: 1px; height: 48px; background: var(--border); }
+  .how-center .or { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 13px; color: var(--text-dim); padding: 10px 0; }
+
+  /* ===== CORE ENGINE ===== */
+  .engine { border: 1px solid rgba(99,102,241,0.2); background: radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.06), transparent 60%), var(--bg-card); border-radius: var(--radius); padding: 48px; text-align: center; margin-top: 20px; }
+  .engine .eng-tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 5px; text-transform: uppercase; color: var(--indigo); margin-bottom: 12px; }
+  .engine h3 { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 22px; margin-bottom: 12px; }
+  .engine p { font-size: 14px; color: var(--text-muted); max-width: 600px; margin: 0 auto 24px; line-height: 1.7; }
+  .engine-stats { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; }
+  .engine-stat .val { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 28px; }
+  .engine-stat .lbl { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--text-dim); letter-spacing: 2px; }
+
+  /* ===== DASHBOARD ===== */
+  .dash-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+  .dash-metric { background: #0A0A0C; border: 1px solid #1A1A1F; border-radius: 12px; padding: 20px; }
+  .dash-metric .lbl { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--text-dim); letter-spacing: 2px; margin-bottom: 8px; }
+  .dash-metric .val { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 30px; }
+  .dash-metric .delta { font-size: 11px; margin-top: 4px; }
+  .dash-pages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .dash-page { background: #0A0A0C; border: 1px solid #1A1A1F; border-radius: 10px; padding: 16px; }
+  .dash-page .name { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 2px; margin-bottom: 6px; }
+  .dash-page .desc { font-size: 12px; color: var(--text-muted); }
+
+  /* ===== LEARNING ===== */
+  .learn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .learn-card { padding: 36px 24px; text-align: center; }
+  .learn-card .icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; }
+  .learn-card h3 { font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 17px; margin-bottom: 8px; }
+  .learn-card p { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+  .learn-card .micro { margin-top: 12px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-dim); }
+  .flow-bar { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 40px; margin-top: 20px; text-align: center; }
+  .flow-bar .steps { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+  .flow-step { padding: 8px 16px; border-radius: 8px; }
+
+  /* ===== PRODUCTS ===== */
+  .product-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 56px 48px; margin-bottom: 20px; position: relative; }
+  .product-hero .glow { position: absolute; width: 400px; height: 400px; border-radius: 50%; filter: blur(120px); opacity: 0.04; pointer-events: none; }
+  .product-tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 14px; }
+  .product-h3 { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 34px; letter-spacing: -0.5px; margin-bottom: 10px; }
+  .product-tagline { font-family: 'DM Sans', sans-serif; font-size: 15px; color: var(--text-muted); margin-bottom: 24px; line-height: 1.7; font-style: italic; }
+  .feat-check { display: flex; flex-direction: column; gap: 10px; list-style: none; }
+  .feat-check li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--text-muted); }
+  .feat-check .ck { width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; flex-shrink: 0; }
+
+  .models-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .model-card { border-radius: var(--radius); padding: 44px 28px; text-align: center; transition: all 0.3s ease; }
+  .model-card:hover { transform: translateY(-3px); }
+  .model-card h3 { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 2px; margin-top: 18px; margin-bottom: 4px; }
+  .model-card .type { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 5px; text-transform: uppercase; margin-bottom: 14px; }
+  .model-card .desc { font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--text-muted); font-style: italic; line-height: 1.6; }
+
+  /* ===== PRICING ===== */
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
+  .price-card { padding: 40px 28px; }
+  .price-card.featured { border-color: rgba(99,102,241,0.3); background: radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.06), transparent 70%), var(--bg-card); }
+  .price-card.featured::after { opacity: 0.6 !important; }
+  .pop-tag { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--indigo); background: rgba(99,102,241,0.1); padding: 4px 12px; border-radius: 100px; display: inline-block; margin-bottom: 14px; }
+  .plan-name { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 24px; margin-bottom: 8px; }
+  .plan-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 24px; line-height: 1.6; }
+  .plan-price { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 40px; letter-spacing: -2px; color: var(--text-muted); margin-bottom: 4px; }
+  .plan-note { font-size: 13px; color: var(--text-dim); margin-bottom: 24px; }
+  .plan-feats { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+  .plan-feats li { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+  .plan-feats .ck { color: var(--indigo); font-size: 13px; margin-top: 2px; flex-shrink: 0; }
+  .plan-btn { display: block; width: 100%; padding: 12px; border-radius: 10px; text-align: center; font-weight: 600; font-size: 14px; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; }
+  .plan-btn-fill { background: var(--indigo); color: white; box-shadow: 0 2px 12px rgba(99,102,241,0.25); }
+  .plan-btn-fill:hover { background: var(--indigo-deep); }
+  .plan-btn-out { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .plan-btn-out:hover { border-color: var(--border-hover); }
+  .pricing-footer { text-align: center; margin-top: 28px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text-dim); font-style: italic; }
+
+  /* ===== ABOUT ===== */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .about-text h3 { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 26px; margin-bottom: 18px; letter-spacing: -0.5px; }
+  .about-text p { font-size: 15px; color: var(--text-muted); line-height: 1.8; margin-bottom: 14px; }
+  .meaning-card { font-family: 'DM Sans', sans-serif; font-style: italic; padding: 16px 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); margin-top: 10px; }
+  .meaning-card:first-of-type { margin-top: 20px; }
+  .meaning-card .word { font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 15px; margin-bottom: 2px; font-style: normal; }
+  .meaning-card .def { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+  .eco-row { display: flex; align-items: center; gap: 14px; padding: 14px 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 8px; transition: border-color 0.3s; }
+  .eco-row:hover { border-color: var(--border-hover); }
+  .eco-row .nm { font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 14px; letter-spacing: 0.5px; }
+  .eco-row .rl { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; opacity: 0.3; margin-left: auto; }
+
+  /* ===== CTA ===== */
+  .cta-box { background: radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.1), transparent 60%), var(--bg-card); border: 1px solid rgba(99,102,241,0.2); border-radius: var(--radius); padding: 80px 48px; text-align: center; }
+  .cta-box h2 { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: clamp(28px, 4vw, 40px); letter-spacing: -1px; margin-bottom: 14px; }
+  .cta-box p { font-size: 16px; color: var(--text-muted); margin-bottom: 32px; max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+
+  /* ===== FOOTER ===== */
+  footer { border-top: 1px solid var(--border); padding: 44px 32px; margin-top: 40px; }
+  .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+  .footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .footer-logo .name { font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 14px; color: var(--text-dim); }
+  .copyright { font-size: 12px; color: var(--text-dim); }
+  .footer-links { display: flex; gap: 28px; }
+  .footer-links a { font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--text); }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  @keyframes breathe { 0%,100% { opacity: .7; } 50% { opacity: 1; } }
+  .breathe { animation: breathe 3.5s ease-in-out infinite; }
+  @keyframes pulse-center { 0%,100% { filter: drop-shadow(0 0 4px rgba(192,132,252,.3)); } 50% { filter: drop-shadow(0 0 12px rgba(192,132,252,.6)); } }
+  .pulse-c { animation: pulse-center 3s ease-in-out infinite; }
+  @keyframes orbit-ring { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .unique-grid, .pricing-grid, .models-duo, .learn-grid { grid-template-columns: 1fr; }
+    .product-hero, .about-grid { grid-template-columns: 1fr; }
+    .how-grid { grid-template-columns: 1fr; }
+    .how-center { flex-direction: row; padding-top: 0; }
+    .how-center .line { width: 48px; height: 1px; }
+    .dash-metrics { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .footer-inner { flex-direction: column; gap: 20px; text-align: center; }
+    .provider-row { gap: 24px; }
+    .stats-row { gap: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <svg width="26" height="26" viewBox="0 0 72 72" fill="none">
+        <rect x="18" y="12" width="5.5" height="48" rx="1.5" fill="#EEEEE8"/>
+        <rect x="18" y="12" width="32" height="5.5" rx="1.5" fill="#EEEEE8"/>
+        <rect x="18" y="33" width="26" height="5.5" rx="1.5" fill="#EEEEE8"/>
+        <rect x="18" y="54.5" width="32" height="5.5" rx="1.5" fill="#EEEEE8"/>
+        <rect x="34" y="17.5" width="3" height="21" rx="1" fill="#EEEEE8" opacity="0.18"/>
+      </svg>
+      <div><div class="name">elohim</div><div class="tech">tech</div></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#como-funciona">Como funciona</a></li>
+      <li><a href="#produtos">Produtos</a></li>
+      <li><a href="#diferenciais">Diferenciais</a></li>
+      <li><a href="#precos">Precos</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#" class="nav-cta">Teste 14 dias gratis</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<div class="hero-wrap">
+  <!-- Orbital background decoration -->
+  <div class="hero-orbital" style="animation: orbit-ring 60s linear infinite;">
+    <svg width="600" height="600" viewBox="0 0 600 600" fill="none">
+      <circle cx="300" cy="300" r="250" stroke="#6366F1" stroke-width="0.5" opacity="0.3"/>
+      <circle cx="300" cy="300" r="180" stroke="#A855F7" stroke-width="0.5" opacity="0.25"/>
+      <circle cx="300" cy="300" r="110" stroke="#22D3EE" stroke-width="0.5" opacity="0.2"/>
+      <circle cx="300" cy="50" r="4" fill="#6366F1" opacity="0.5"/>
+      <circle cx="480" cy="300" r="3" fill="#A855F7" opacity="0.4"/>
+      <circle cx="190" cy="430" r="3" fill="#22D3EE" opacity="0.4"/>
+    </svg>
+  </div>
+
+  <section class="hero">
+    <div class="hero-badge"><span class="dot"></span> 14 dias gratis — sem cartao</div>
+
+    <h1>Sua IA nunca mais vai<br><span class="gradient">repetir o mesmo erro.</span></h1>
+
+    <p class="subtitle">Governanca inteligente para desenvolvimento com IA. Orquestramos o melhor de cada modelo. Cada acao rastreada. Cada erro aprendido.</p>
+
+    <div class="hero-buttons">
+      <a href="#" class="btn-primary">Comece gratis</a>
+      <a href="#como-funciona" class="btn-ghost">Ver como funciona</a>
+    </div>
+
+    <div class="stats-row" style="opacity: 0; animation: fadeIn 0.6s ease 0.8s forwards;">
+      <div class="stat"><div class="num">140+</div><div class="label">MCP Tools</div></div>
+      <div class="stat"><div class="num">196+</div><div class="label">OPs Executadas</div></div>
+      <div class="stat"><div class="num">7</div><div class="label">Modelos IA</div></div>
+      <div class="stat"><div class="num">-68%</div><div class="label">Custo vs Single Model</div></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== MULTI-MODEL BAR ===== -->
+<div class="models-bar">
+  <div class="models-bar-inner">
+    <div class="title">Orquestramos o melhor de cada IA</div>
+    <div class="provider-row">
+      <div class="provider">
+        <div class="name">Anthropic</div>
+        <div class="tags">
+          <span class="tag tag-indigo">Opus 4.6</span>
+          <span class="tag tag-indigo">Sonnet 4.6</span>
+          <span class="tag tag-indigo">Haiku 4.5</span>
+        </div>
+      </div>
+      <div class="divider-v"></div>
+      <div class="provider">
+        <div class="name">Google</div>
+        <div class="tags">
+          <span class="tag tag-cyan">Gemini 2.5 Pro</span>
+          <span class="tag tag-cyan">Gemini 2.5 Flash</span>
+          <span class="tag tag-cyan">Vertex Embeddings</span>
+        </div>
+      </div>
+      <div class="divider-v"></div>
+      <div class="provider">
+        <div class="name">Groq</div>
+        <div class="tags">
+          <span class="tag tag-purple">Qwen3 32B</span>
+        </div>
+      </div>
+      <div class="divider-v"></div>
+      <div class="provider">
+        <div class="name" style="color: var(--indigo);">Elohim Tech</div>
+        <div class="tags">
+          <span class="tag tag-purple">Memra</span>
+          <span class="tag tag-cyan">Rhema</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DIFERENCIAIS ===== -->
+<section class="section" id="diferenciais">
+  <div class="section-header">
+    <div class="eyebrow">Por que somos diferentes</div>
+    <h2>O que ninguem mais oferece</h2>
+    <p>Nao somos mais um IDE com IA. Somos a camada de governanca que falta em todos eles.</p>
+  </div>
+  <div class="unique-grid">
+    <div class="card unique-card">
+      <div class="icon" style="background: rgba(99,102,241,0.1);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+      <h3>Event Sourcing imutavel</h3>
+      <p>Cada acao da IA e um evento imutavel no banco. Rollback cirurgico em 3 niveis: evento, sessao ou operacao inteira. Ninguem tem isso.</p>
+    </div>
+    <div class="card unique-card">
+      <div class="icon" style="background: rgba(168,85,247,0.1);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A855F7" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+      <h3>IA que aprende com erros</h3>
+      <p>Knowledge Base com enforcement via checksum. A IA e obrigada a consultar erros anteriores. Prova que consultou. Nao repete. Nunca.</p>
+    </div>
+    <div class="card unique-card">
+      <div class="icon" style="background: rgba(34,211,238,0.1);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg></div>
+      <h3>Quality Gates automaticos</h3>
+      <p>Pipeline automatico de lint, tipos e testes em cada commit. Score &lt; 90 = bloqueado. Zero codigo ruim chega no main. Automatico.</p>
+    </div>
+    <div class="card unique-card">
+      <div class="icon" style="background: rgba(99,102,241,0.1);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round"><path d="M4 4h16v16H4z"/><path d="M4 12h16"/><path d="M12 4v16"/></svg></div>
+      <h3>Evidencia obrigatoria</h3>
+      <p>Nada e "pronto" sem prova. Cada entrega exige output real de testes, CI ou deploy. Sem evidencia = nao esta feito. Ponto.</p>
+    </div>
+    <div class="card unique-card">
+      <div class="icon" style="background: rgba(168,85,247,0.1);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A855F7" stroke-width="2" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+      <h3>Orquestracao multi-modelo</h3>
+      <p>Opus para arquitetura. Sonnet para codigo. Flash para consultas. Qwen para triagem. Cada tarefa no modelo certo. Ate 68% mais barato.</p>
+    </div>
+    <div class="card unique-card">
+      <div class="icon" style="background: rgba(34,211,238,0.1);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg></div>
+      <h3>Modelos proprios</h3>
+      <p>Memra (~11ms CPU) orquestra. Rhema (~50ms CPU) conversa. Sem depender 100% de API externa. Nossos modelos, no seu controle.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMO FUNCIONA ===== -->
+<section class="section" id="como-funciona">
+  <div class="section-header">
+    <div class="eyebrow">Como funciona</div>
+    <h2>Dois caminhos, um motor</h2>
+    <p>Use via Claude Code (MCP) ou pelo nosso Terminal web. A governanca e a mesma.</p>
+  </div>
+  <div class="how-grid">
+    <div class="card how-card" style="text-align: center;">
+      <div class="tag-top" style="color: var(--indigo);">Caminho 1</div>
+      <h3>Claude Code + MCP</h3>
+      <p>Ja usa Claude Code? Instale nosso MCP Server e ganhe 140+ tools de governanca direto no seu terminal.</p>
+      <div class="code-block">
+        <div style="color: #4A4A4A;">// settings.json</div>
+        <div><span style="color: #22D3EE;">"mcpServers"</span><span style="color: #4A4A4A;">: {</span></div>
+        <div style="padding-left: 16px;"><span style="color: #A855F7;">"hesed-code"</span><span style="color: #4A4A4A;">: { ... }</span></div>
+        <div style="color: #4A4A4A;">}</div>
+      </div>
+      <div class="feat-list">
+        <div><span style="color: var(--indigo);">&#10003;</span> 140+ tools MCP disponiveis</div>
+        <div><span style="color: var(--indigo);">&#10003;</span> Quality Gates no git commit</div>
+        <div><span style="color: var(--indigo);">&#10003;</span> Knowledge Base automatica</div>
+        <div><span style="color: var(--indigo);">&#10003;</span> Event Sourcing em cada acao</div>
+      </div>
+    </div>
+    <div class="how-center"><div class="line"></div><div class="or">ou</div><div class="line"></div></div>
+    <div class="card how-card" style="text-align: center;">
+      <div class="tag-top" style="color: var(--cyan);">Caminho 2</div>
+      <h3>HesedCode Terminal</h3>
+      <p>Prefere o browser? Nosso terminal web ja vem com tudo. Login, selecione o projeto e comece. Zero setup.</p>
+      <div class="code-block">
+        <div style="color: #22D3EE;">hcode.elohimtech.com.br</div>
+        <div style="color: #4A4A4A;">&#9656; Login com Google / GitHub</div>
+        <div style="color: #4A4A4A;">&#9656; Selecione seu projeto</div>
+        <div style="color: var(--green);">&#9656; Comece a usar</div>
+      </div>
+      <div class="feat-list">
+        <div><span style="color: var(--cyan);">&#10003;</span> Zero instalacao</div>
+        <div><span style="color: var(--cyan);">&#10003;</span> Streaming em tempo real (SSE)</div>
+        <div><span style="color: var(--cyan);">&#10003;</span> Firebase Auth (Google/GitHub)</div>
+        <div><span style="color: var(--cyan);">&#10003;</span> Mesmo motor, mesma governanca</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Engine -->
+  <div class="engine">
+    <div class="eng-tag">Motor Central</div>
+    <h3>HesedCode Core — Event Sourcing + PostgreSQL</h3>
+    <p>Banco de dados imutavel com Event Store. Cada acao, decisao e erro — registrado para sempre. Projecoes automaticas geram dashboards, relatorios e metricas em tempo real.</p>
+    <div class="engine-stats">
+      <div class="engine-stat"><div class="val" style="color: var(--indigo);">140+</div><div class="lbl">MCP TOOLS</div></div>
+      <div class="engine-stat"><div class="val" style="color: var(--purple);">196+</div><div class="lbl">OPS EXECUTADAS</div></div>
+      <div class="engine-stat"><div class="val" style="color: var(--cyan);">29</div><div class="lbl">MIGRATIONS</div></div>
+      <div class="engine-stat"><div class="val" style="color: var(--green);">104</div><div class="lbl">TESTES</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DASHBOARD ===== -->
+<section class="section">
+  <div class="section-header">
+    <div class="eyebrow">Dashboard</div>
+    <h2>Visibilidade total</h2>
+    <p>Monitoramento em tempo real. Custos, eventos, erros, produtividade — tudo em um painel.</p>
+  </div>
+  <div class="card" style="padding: 40px;">
+    <div class="dash-metrics">
+      <div class="dash-metric"><div class="lbl">EVENTOS HOJE</div><div class="val" style="color: var(--indigo);">847</div><div class="delta" style="color: var(--green);">+12% vs ontem</div></div>
+      <div class="dash-metric"><div class="lbl">ERROS EVITADOS</div><div class="val" style="color: var(--purple);">23</div><div class="delta" style="color: var(--green);">Knowledge Base ativo</div></div>
+      <div class="dash-metric"><div class="lbl">CUSTO HOJE</div><div class="val" style="color: var(--cyan);">$4.20</div><div class="delta" style="color: var(--green);">-68% vs single model</div></div>
+      <div class="dash-metric"><div class="lbl">QG SCORE MEDIO</div><div class="val" style="color: var(--green);">94.2</div><div class="delta" style="color: var(--text-dim);">Threshold: 90</div></div>
+    </div>
+    <div class="dash-pages">
+      <div class="dash-page"><div class="name" style="color: var(--indigo);">ANALYTICS</div><div class="desc">Uso, tokens, custos por modelo e agente</div></div>
+      <div class="dash-page"><div class="name" style="color: var(--purple);">EVENT LOG</div><div class="desc">Timeline do Event Store em tempo real</div></div>
+      <div class="dash-page"><div class="name" style="color: var(--cyan);">OPERATIONS</div><div class="desc">OPs, criterios, progresso por fase</div></div>
+      <div class="dash-page"><div class="name" style="color: #F59E0B;">ERRORS &amp; TRACING</div><div class="desc">Erros por categoria, tendencias, traces</div></div>
+      <div class="dash-page"><div class="name" style="color: var(--green);">HEALTH</div><div class="desc">Saude dos servicos, latencia, uptime</div></div>
+      <div class="dash-page"><div class="name" style="color: #EF4444;">BILLING</div><div class="desc">Consumo por provider, tokens, custo/tarefa</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MELHORIA CONTINUA ===== -->
+<section class="section">
+  <div class="section-header">
+    <div class="eyebrow">Melhoria Continua</div>
+    <h2>Quanto mais usa, melhor fica</h2>
+    <p>Templates aprendem com seu codigo. Erros viram licoes. Licoes viram prevencao automatica.</p>
+  </div>
+  <div class="learn-grid">
+    <div class="card learn-card">
+      <div class="icon" style="background: rgba(99,102,241,0.1);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15h6"/></svg></div>
+      <h3>Templates Inteligentes</h3>
+      <p>Codigo aprovado vira template. Na proxima vez, a IA usa o padrao que ja funcionou. Endpoint, model, test, migration — tudo templateado.</p>
+      <div class="micro">endpoint · model · test · migration</div>
+    </div>
+    <div class="card learn-card">
+      <div class="icon" style="background: rgba(168,85,247,0.1);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A855F7" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-9-9"/><path d="M21 3v9h-9"/></svg></div>
+      <h3>Ciclo de Aprendizado</h3>
+      <p>Erro &rarr; banco &rarr; consulta obrigatoria &rarr; IA evita. Automatico. Cada projeto que passa deixa o ecossistema mais inteligente.</p>
+      <div class="micro">erro &rarr; licao &rarr; prevencao &rarr; 0 repeticao</div>
+    </div>
+    <div class="card learn-card">
+      <div class="icon" style="background: rgba(34,211,238,0.1);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+      <h3>Cross-Project</h3>
+      <p>Aprendizados de um projeto beneficiam todos os outros. Templates, erros e licoes compartilhados automaticamente entre projetos.</p>
+      <div class="micro">projeto A ensina &rarr; projeto B aprende</div>
+    </div>
+  </div>
+  <div class="flow-bar">
+    <div class="steps">
+      <span class="flow-step" style="background: rgba(99,102,241,0.15); color: var(--indigo-light);">Voce codifica</span>
+      <span style="color: var(--text-dim);">&rarr;</span>
+      <span class="flow-step" style="background: rgba(168,85,247,0.15); color: var(--purple-light);">QG valida</span>
+      <span style="color: var(--text-dim);">&rarr;</span>
+      <span class="flow-step" style="background: rgba(34,211,238,0.15); color: var(--cyan-light);">Template extrai</span>
+      <span style="color: var(--text-dim);">&rarr;</span>
+      <span class="flow-step" style="background: rgba(34,197,94,0.15); color: var(--green);">Knowledge atualiza</span>
+      <span style="color: var(--text-dim);">&rarr;</span>
+      <span class="flow-step" style="background: rgba(99,102,241,0.15); color: var(--indigo-light);">Proximo dev herda</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRODUCTS ===== -->
+<section class="section" id="produtos">
+  <div class="section-header">
+    <div class="eyebrow">Produtos</div>
+    <h2>Tudo que voce precisa</h2>
+    <p>Do terminal a governanca, dos modelos ao monitoramento.</p>
+  </div>
+
+  <div class="card product-hero">
+    <div class="glow" style="background: var(--indigo); top: -100px; right: -100px;"></div>
+    <div>
+      <div class="product-tag" style="color: var(--indigo-light);">Plataforma Principal</div>
+      <div class="product-h3">
+        <svg width="26" height="30" viewBox="0 0 68 76" fill="none" style="vertical-align: middle; margin-right: 6px;"><rect x="4" y="4" width="8" height="68" rx="2" fill="#6366F1"/><rect x="56" y="4" width="8" height="68" rx="2" fill="#6366F1"/><rect x="4" y="28" width="60" height="7" rx="1.5" fill="#6366F1"/><circle cx="34" cy="31.5" r="2" fill="#A5B4FC" opacity="0.6"/></svg>
+        Hesed Code
+      </div>
+      <p class="product-tagline">O codigo que move o mundo — IDE web + governanca + dashboard, tudo integrado num unico SaaS.</p>
+      <ul class="feat-check">
+        <li><span class="ck" style="background: rgba(99,102,241,0.15); color: var(--indigo);">&#10003;</span> Terminal web com streaming SSE em tempo real</li>
+        <li><span class="ck" style="background: rgba(99,102,241,0.15); color: var(--indigo);">&#10003;</span> MCP Server com 140+ tools para Claude Code</li>
+        <li><span class="ck" style="background: rgba(99,102,241,0.15); color: var(--indigo);">&#10003;</span> Event Sourcing com rollback em 3 niveis</li>
+        <li><span class="ck" style="background: rgba(99,102,241,0.15); color: var(--indigo);">&#10003;</span> Knowledge Base: erros e licoes com enforcement</li>
+        <li><span class="ck" style="background: rgba(99,102,241,0.15); color: var(--indigo);">&#10003;</span> Quality Gates automaticos (score &ge; 90)</li>
+        <li><span class="ck" style="background: rgba(99,102,241,0.15); color: var(--indigo);">&#10003;</span> Dashboard completo com analytics e custos</li>
+        <li><span class="ck" style="background: rgba(99,102,241,0.15); color: var(--indigo);">&#10003;</span> Multi-tenant: projetos isolados</li>
+        <li><span class="ck" style="background: rgba(99,102,241,0.15); color: var(--indigo);">&#10003;</span> Templates inteligentes que aprendem</li>
+      </ul>
+    </div>
+    <div style="display: flex; align-items: center; justify-content: center;">
+      <div style="width: 100%; max-width: 400px; background: #0A0A0C; border: 1px solid #1A1A1F; border-radius: 16px; overflow: hidden;">
+        <div style="padding: 10px 16px; border-bottom: 1px solid #1A1A1F; display: flex; align-items: center; gap: 8px;">
+          <div style="width: 10px; height: 10px; border-radius: 50%; background: #EF4444; opacity: 0.6;"></div>
+          <div style="width: 10px; height: 10px; border-radius: 50%; background: #F59E0B; opacity: 0.6;"></div>
+          <div style="width: 10px; height: 10px; border-radius: 50%; background: #22C55E; opacity: 0.6;"></div>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #3A3A3A; margin-left: 8px;">hesedcode — terminal</span>
+        </div>
+        <div style="padding: 20px; font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 2.2;">
+          <div style="color: #22D3EE;">$ hesed deploy --tenant meu-projeto</div>
+          <div style="color: #3A3A3A;">&#9656; Memra: <span style="color: #A855F7;">intent=deploy, model=sonnet</span></div>
+          <div style="color: #3A3A3A;">&#9656; Knowledge Base: <span style="color: #C084FC;">3 erros evitados</span></div>
+          <div style="color: #3A3A3A;">&#9656; Quality Gate: <span style="color: #22C55E;">96/100 PASSED</span></div>
+          <div style="color: #3A3A3A;">&#9656; Event Store: <span style="color: #6366F1;">+4 eventos</span></div>
+          <div style="color: #22C55E;">&#10003; Deploy concluido com sucesso</div>
+          <div style="color: #3A3A3A; opacity: 0.4;">_</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Models -->
+  <div class="models-duo">
+    <div class="card model-card" style="background: radial-gradient(ellipse at 50% 30%, rgba(168,85,247,0.04), transparent 65%), var(--bg-card); border-color: rgba(168,85,247,0.12);">
+      <svg width="72" height="72" viewBox="0 0 130 130" fill="none">
+        <defs><linearGradient id="a1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#C084FC;stop-opacity:0.9"/><stop offset="100%" style="stop-color:#7C3AED;stop-opacity:0.15"/></linearGradient><linearGradient id="a2" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#A855F7;stop-opacity:0.75"/><stop offset="100%" style="stop-color:#7C3AED;stop-opacity:0.1"/></linearGradient><linearGradient id="a3" x1="50%" y1="100%" x2="50%" y2="0%"><stop offset="0%" style="stop-color:#C084FC;stop-opacity:0.65"/><stop offset="100%" style="stop-color:#7C3AED;stop-opacity:0.05"/></linearGradient></defs>
+        <path d="M 98,18 A 52,52 0 0,1 117,65 A 52,52 0 0,1 98,112" fill="none" stroke="url(#a1)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 22,100 A 36,36 0 0,1 14,55 A 36,36 0 0,1 38,30" fill="none" stroke="url(#a2)" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M 72,88 A 24,24 0 0,1 42,72 A 24,24 0 0,1 44,48" fill="none" stroke="url(#a3)" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="98" cy="18" r="3" fill="#C084FC" opacity="0.7"/>
+        <circle cx="22" cy="100" r="2.5" fill="#A855F7" opacity="0.6"/>
+        <circle cx="65" cy="65" r="11" fill="#0D0D10"/><circle cx="65" cy="65" r="11" fill="none" stroke="#A855F7" stroke-width="2.5"/>
+        <circle cx="65" cy="65" r="5.5" fill="#C084FC" class="pulse-c"/>
+      </svg>
+      <h3 style="color: var(--purple-light);">MEMRA</h3>
+      <div class="type" style="color: var(--purple);">orchestrator</div>
+      <p class="desc">Classifica intent e roteia para o modelo certo em ~11ms. CPU only. A Palavra que comanda os agentes.</p>
+    </div>
+    <div class="card model-card" style="background: radial-gradient(ellipse at 50% 30%, rgba(34,211,238,0.04), transparent 65%), var(--bg-card); border-color: rgba(34,211,238,0.12);">
+      <svg width="72" height="60" viewBox="0 0 130 110" fill="none">
+        <defs><linearGradient id="rg" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" style="stop-color:#22D3EE"/><stop offset="100%" style="stop-color:#0891B2"/></linearGradient></defs>
+        <circle cx="24" cy="55" r="14" fill="none" stroke="#22D3EE" stroke-width="3.5"/><circle cx="24" cy="55" r="7" fill="#22D3EE" opacity="0.8" class="breathe"/>
+        <circle cx="106" cy="55" r="14" fill="none" stroke="#22D3EE" stroke-width="3.5"/><circle cx="106" cy="55" r="7" fill="#22D3EE" opacity="0.8" class="breathe" style="animation-delay:1s"/>
+        <path d="M 38,55 C 50,35 58,75 65,55 C 72,35 80,75 92,55" fill="none" stroke="url(#rg)" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+        <circle cx="65" cy="55" r="3" fill="#67E8F9" opacity="0.5"/>
+      </svg>
+      <h3 style="color: var(--cyan-light);">RHEMA</h3>
+      <div class="type" style="color: var(--cyan);">conversation</div>
+      <p class="desc">Chat fine-tunado com tool-calling nativo em ~50ms. CPU only. A Palavra viva, falada ao coracao.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section class="section" id="precos">
+  <div class="section-header">
+    <div class="eyebrow">Precos</div>
+    <h2>Simples e transparente</h2>
+    <p>Sem surpresas. Quer usar, usa. Nao quer, cancela. Sem atrito nenhum.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="card price-card">
+      <div class="plan-name">Starter</div>
+      <div class="plan-desc">Para o dev individual que quer governanca desde o dia 1.</div>
+      <div class="plan-price">Em breve</div>
+      <div class="plan-note">14 dias gratis para testar</div>
+      <ul class="plan-feats">
+        <li><span class="ck">&#10003;</span> HesedCode Terminal + MCP</li>
+        <li><span class="ck">&#10003;</span> Ate 3 projetos</li>
+        <li><span class="ck">&#10003;</span> Event Sourcing (7 dias)</li>
+        <li><span class="ck">&#10003;</span> Knowledge Base</li>
+        <li><span class="ck">&#10003;</span> Quality Gates</li>
+        <li><span class="ck">&#10003;</span> Dashboard basico</li>
+        <li><span class="ck">&#10003;</span> 1 usuario</li>
+      </ul>
+      <a href="#" class="plan-btn plan-btn-out">Teste gratis</a>
+    </div>
+    <div class="card price-card featured">
+      <div class="pop-tag">Mais popular</div>
+      <div class="plan-name">Pro</div>
+      <div class="plan-desc">Para o dev power user que vive no terminal e quer o maximo.</div>
+      <div class="plan-price">Em breve</div>
+      <div class="plan-note">14 dias gratis para testar</div>
+      <ul class="plan-feats">
+        <li><span class="ck">&#10003;</span> Tudo do Starter</li>
+        <li><span class="ck">&#10003;</span> Projetos ilimitados</li>
+        <li><span class="ck">&#10003;</span> Event Sourcing (90 dias)</li>
+        <li><span class="ck">&#10003;</span> Knowledge Base cross-project</li>
+        <li><span class="ck">&#10003;</span> Quality Gates + regras custom</li>
+        <li><span class="ck">&#10003;</span> Dashboard completo</li>
+        <li><span class="ck">&#10003;</span> Modelos Memra &amp; Rhema</li>
+        <li><span class="ck">&#10003;</span> Templates inteligentes</li>
+        <li><span class="ck">&#10003;</span> Todos os modelos (7+)</li>
+      </ul>
+      <a href="#" class="plan-btn plan-btn-fill">Teste gratis</a>
+    </div>
+    <div class="card price-card">
+      <div class="plan-name">Business</div>
+      <div class="plan-desc">Para times de ate 10 devs com governanca compartilhada.</div>
+      <div class="plan-price">Em breve</div>
+      <div class="plan-note">14 dias gratis para testar</div>
+      <ul class="plan-feats">
+        <li><span class="ck">&#10003;</span> Tudo do Pro</li>
+        <li><span class="ck">&#10003;</span> Event Sourcing ilimitado</li>
+        <li><span class="ck">&#10003;</span> Dashboard + export</li>
+        <li><span class="ck">&#10003;</span> Memra &amp; Rhema prioridade</li>
+        <li><span class="ck">&#10003;</span> Ate 10 usuarios</li>
+        <li><span class="ck">&#10003;</span> Suporte prioritario + SLA</li>
+      </ul>
+      <a href="#" class="plan-btn plan-btn-out">Teste gratis</a>
+    </div>
+  </div>
+  <p class="pricing-footer">Todos os planos com 14 dias gratis. Cancele a qualquer momento. Sem multa, sem burocracia.</p>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="section" id="sobre">
+  <div class="section-header">
+    <div class="eyebrow">Sobre</div>
+    <h2>Elohim Tech</h2>
+    <p>Tecnologia com proposito. Cada nome carrega significado.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <h3>Ferramentas de IA que respeitam o processo</h3>
+      <p>Acreditamos que IA sem governanca e IA sem responsabilidade. Nossos produtos garantem que cada acao e rastreavel, cada erro e aprendido e cada entrega tem evidencia real.</p>
+      <p>Nao vendemos promessas. Vendemos resultados medidos, auditaveis e repetíveis.</p>
+      <div class="meaning-card"><div class="word" style="color: var(--indigo-light);">Elohim (&#1488;&#1457;&#1500;&#1465;&#1492;&#1460;&#1497;&#1501;)</div><div class="def">Deus — a forca criadora. Tecnologia que cria com proposito.</div></div>
+      <div class="meaning-card"><div class="word" style="color: var(--indigo);">Hesed (&#1495;&#1462;&#1505;&#1462;&#1491;)</div><div class="def">Misericordia, amor fiel — codigo feito com cuidado e intencao.</div></div>
+      <div class="meaning-card"><div class="word" style="color: var(--purple);">Memra (&#1502;&#1461;&#1497;&#1502;&#1456;&#1512;&#1464;&#1488;)</div><div class="def">A Palavra de Deus em acao — o comando que orquestra os agentes.</div></div>
+      <div class="meaning-card"><div class="word" style="color: var(--cyan);">Rhema (&#961;&#8134;&#956;&#945;)</div><div class="def">A Palavra viva e presente — a conversa pessoal e direta.</div></div>
+    </div>
+    <div>
+      <div class="eco-row" style="border-color: rgba(99,102,241,0.15);"><svg width="22" height="22" viewBox="0 0 72 72" fill="none"><rect x="18" y="12" width="5.5" height="48" rx="1.5" fill="#6366F1"/><rect x="18" y="12" width="32" height="5.5" rx="1.5" fill="#6366F1"/><rect x="18" y="33" width="26" height="5.5" rx="1.5" fill="#6366F1"/><rect x="18" y="54.5" width="32" height="5.5" rx="1.5" fill="#6366F1"/></svg><span class="nm" style="color: #6366F1; font-weight: 700;">Elohim Tech</span><span class="rl">Company</span></div>
+      <div class="eco-row" style="margin-left: 28px; border-color: rgba(99,102,241,0.1);"><svg width="18" height="20" viewBox="0 0 68 76" fill="none"><rect x="4" y="4" width="8" height="68" rx="2" fill="#6366F1"/><rect x="56" y="4" width="8" height="68" rx="2" fill="#6366F1"/><rect x="4" y="28" width="60" height="7" rx="1.5" fill="#6366F1"/><circle cx="34" cy="31.5" r="2" fill="#A5B4FC" opacity="0.6"/></svg><span class="nm" style="color: #818CF8;">Hesed Code</span><span class="rl">Platform</span></div>
+      <div class="eco-row" style="margin-left: 56px; border-color: rgba(168,85,247,0.12);"><svg width="22" height="22" viewBox="0 0 130 130" fill="none"><path d="M 98,18 A 52,52 0 0,1 117,65 A 52,52 0 0,1 98,112" fill="none" stroke="#A855F7" stroke-width="4" stroke-linecap="round" opacity="0.55"/><path d="M 22,100 A 36,36 0 0,1 14,55 A 36,36 0 0,1 38,30" fill="none" stroke="#A855F7" stroke-width="3.5" stroke-linecap="round" opacity="0.45"/><circle cx="65" cy="65" r="5.5" fill="#C084FC"/></svg><span class="nm" style="color: #A855F7;">Memra</span><span class="rl">Orchestrator AI</span></div>
+      <div class="eco-row" style="margin-left: 56px; border-color: rgba(34,211,238,0.12);"><svg width="22" height="18" viewBox="0 0 130 110" fill="none"><circle cx="24" cy="55" r="13" fill="none" stroke="#22D3EE" stroke-width="3.5"/><circle cx="24" cy="55" r="6.5" fill="#22D3EE" opacity="0.8"/><circle cx="106" cy="55" r="13" fill="none" stroke="#22D3EE" stroke-width="3.5"/><circle cx="106" cy="55" r="6.5" fill="#22D3EE" opacity="0.8"/><path d="M 38,55 C 50,35 58,75 65,55 C 72,35 80,75 92,55" fill="none" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/></svg><span class="nm" style="color: #22D3EE;">Rhema</span><span class="rl">Conversational AI</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA FINAL ===== -->
+<section class="section">
+  <div class="cta-box">
+    <h2>Pronto para governar sua IA?</h2>
+    <p>14 dias gratis. Sem cartao. Sem atrito. Comece em 30 segundos.</p>
+    <div style="display: flex; gap: 14px; justify-content: center;">
+      <a href="#" class="btn-primary">Comece agora</a>
+      <a href="#" class="btn-ghost">Falar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo"><svg width="18" height="18" viewBox="0 0 72 72" fill="none"><rect x="18" y="12" width="5.5" height="48" rx="1.5" fill="#4A4A4A"/><rect x="18" y="12" width="32" height="5.5" rx="1.5" fill="#4A4A4A"/><rect x="18" y="33" width="26" height="5.5" rx="1.5" fill="#4A4A4A"/><rect x="18" y="54.5" width="32" height="5.5" rx="1.5" fill="#4A4A4A"/></svg><span class="name">elohim tech</span></div>
+      <div class="copyright">&copy; 2026 Elohim Tech. Todos os direitos reservados. elohimtech.com.br</div>
+    </div>
+    <div class="footer-links">
+      <a href="#">Produtos</a>
+      <a href="#">Precos</a>
+      <a href="#">Sobre</a>
+      <a href="#">Contato</a>
+      <a href="#">Termos</a>
+      <a href="#">Privacidade</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
